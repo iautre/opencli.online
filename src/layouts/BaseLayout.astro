@@ -1,0 +1,275 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+
+interface Props {
+	title: string;
+	description?: string;
+	/** 逗号分隔关键词，供 meta keywords 使用 */
+	keywords?: string;
+	/** Open Graph 类型：文档页建议使用 article */
+	ogType?: 'website' | 'article';
+	/** 为 true 时不希望被索引（预览环境等） */
+	noindex?: boolean;
+	/** 文档页传入当前文档标题，用于面包屑结构化数据 */
+	breadcrumbCurrent?: string;
+}
+
+const {
+	title,
+	description = 'OpenCLI Online — 多平台 CLI 文档：安装、配置、命令说明与官方链接。',
+	keywords = 'OpenCLI,CLI,命令行,企业微信,wecom-cli,飞书,钉钉,Slack,文档,opencli.online',
+	ogType = 'website',
+	noindex = false,
+	breadcrumbCurrent,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://opencli.online/');
+const canonicalHref = new URL(Astro.url.pathname, site).href;
+
+const ogImage = new URL('/favicon.svg', site).href;
+const docLinks = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+
+const graph: Record<string, unknown>[] = [
+	{
+		'@type': 'WebSite',
+		'@id': `${site.href}#website`,
+		name: 'OpenCLI Online',
+		url: site.href,
+		description:
+			'多平台命令行工具文档：企业通用、飞书、钉钉、企业微信（wecom-cli）、Slack 等安装与命令参考。',
+		inLanguage: 'zh-CN',
+	},
+	{
+		'@type': 'WebPage',
+		'@id': `${canonicalHref}#webpage`,
+		url: canonicalHref,
+		name: title,
+		description,
+		inLanguage: 'zh-CN',
+		isPartOf: { '@id': `${site.href}#website` },
+	},
+];
+
+if (breadcrumbCurrent) {
+	graph.push({
+		'@type': 'BreadcrumbList',
+		'@id': `${canonicalHref}#breadcrumb`,
+		itemListElement: [
+			{
+				'@type': 'ListItem',
+				position: 1,
+				name: '首页',
+				item: site.href,
+			},
+			{
+				'@type': 'ListItem',
+				position: 2,
+				name: breadcrumbCurrent,
+				item: canonicalHref,
+			},
+		],
+	});
+}
+
+if (ogType === 'article') {
+	graph.push({
+		'@type': 'TechArticle',
+		'@id': `${canonicalHref}#article`,
+		headline: title.replace(/\s*\|\s*OpenCLI Online\s*$/, ''),
+		description,
+		inLanguage: 'zh-CN',
+		mainEntityOfPage: { '@id': `${canonicalHref}#webpage` },
+		isPartOf: { '@id': `${site.href}#website` },
+		publisher: {
+			'@type': 'Organization',
+			name: 'OpenCLI Online',
+			url: site.href,
+		},
+	});
+}
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': graph,
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="canonical" href={canonicalHref} />
+		<link rel="alternate" hreflang="zh-CN" href={canonicalHref} />
+		<meta name="theme-color" content="#030712" />
+		<meta name="description" content={description} />
+		{keywords ? <meta name="keywords" content={keywords} /> : null}
+		<meta
+			name="robots"
+			content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+		/>
+		<meta name="author" content="OpenCLI Online" />
+		<meta name="generator" content={Astro.generator} />
+
+		<meta property="og:site_name" content="OpenCLI Online" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalHref} />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:locale" content="zh_CN" />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:alt" content="OpenCLI Online" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+
+		<title>{title}</title>
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+	</head>
+	<body class="flex min-h-screen flex-col">
+		<header class="glass-header sticky top-0 z-50">
+			<div
+				class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6"
+			>
+				<a
+					href="/"
+					class="group flex items-center gap-3 tracking-tight"
+					aria-label="OpenCLI Online 首页"
+				>
+					<span
+						class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-gradient-to-br from-brand/20 to-brand-dim/30 text-brand-bright shadow-lg shadow-brand/10"
+						aria-hidden="true"
+					>
+						<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M8 9l3 3-3 3M13 15h3M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
+								stroke="currentColor"
+								stroke-width="1.75"
+								stroke-linecap="round"
+								stroke-linejoin="round"></path>
+						</svg>
+					</span>
+					<span
+						class="text-[15px] font-semibold text-slate-100 transition-colors group-hover:text-brand-bright sm:text-base"
+					>
+						Open<span class="text-brand-bright">CLI</span> Online
+					</span>
+				</a>
+				<nav
+					class="flex items-center gap-1 text-sm text-slate-400 sm:gap-2"
+					aria-label="主导航"
+				>
+					<a
+						href="/"
+						class="rounded-lg px-3 py-2 font-medium transition-colors hover:bg-white/[0.06] hover:text-brand-bright"
+						>首页</a
+					>
+					<a
+						href="/#platforms"
+						class="rounded-lg px-3 py-2 font-medium transition-colors hover:bg-white/[0.06] hover:text-brand-bright"
+						>平台文档</a
+					>
+				</nav>
+			</div>
+		</header>
+		<main class="flex-1">
+			<slot />
+		</main>
+		<footer class="border-t border-white/[0.06] bg-app-bg">
+			<div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+				<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+					<div class="lg:col-span-4">
+						<p class="font-semibold text-slate-100">OpenCLI Online</p>
+						<p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-500">
+							多平台命令行工具文档：安装步骤、配置说明与全量命令参考，静态托管、便于检索。
+						</p>
+					</div>
+					<div class="lg:col-span-2">
+						<h2 class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+							站点
+						</h2>
+						<ul class="mt-4 space-y-2.5 text-sm">
+							<li>
+								<a
+									href="/"
+									class="text-slate-400 transition-colors hover:text-brand-bright"
+									>首页</a
+								>
+							</li>
+							<li>
+								<a
+									href="/#platforms"
+									class="text-slate-400 transition-colors hover:text-brand-bright"
+									>平台文档</a
+								>
+							</li>
+						</ul>
+					</div>
+					<div class="lg:col-span-4">
+						<h2 class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+							CLI 文档
+						</h2>
+						<ul class="mt-4 grid gap-2.5 text-sm sm:grid-cols-2 sm:gap-x-6">
+							{
+								docLinks.map((d) => (
+									<li>
+										<a
+											href={`/docs/${d.id}/`}
+											class="block text-slate-400 transition-colors hover:text-brand-bright"
+										>
+											{d.data.title}
+										</a>
+									</li>
+								))
+							}
+						</ul>
+					</div>
+					<div class="lg:col-span-2">
+						<h2 class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+							技术
+						</h2>
+						<ul class="mt-4 space-y-2.5 text-sm">
+							<li>
+								<a
+									href="https://astro.build"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="text-slate-400 transition-colors hover:text-brand-bright"
+									>Astro</a
+								>
+							</li>
+							<li>
+								<a
+									href="https://tailwindcss.com"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="text-slate-400 transition-colors hover:text-brand-bright"
+									>Tailwind CSS</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div
+					class="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"
+				>
+					<p>
+						© {year} OpenCLI Online · <span class="text-slate-600">opencli.online</span>
+					</p>
+					<p class="text-slate-600">文档仅供查阅；命令行为以各工具发行版为准。</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

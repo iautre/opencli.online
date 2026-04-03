@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* 主色：OpenClaw 系「龙虾橙红」；版式：深底 + 玻璃卡片 + Plus Jakarta / Noto SC */
+@theme {
+	--color-brand: #ff5a2d;
+	--color-brand-bright: #ff7a3d;
+	--color-brand-dim: #d14a22;
+	--color-brand-muted: #ff8a5b;
+	--color-app-bg: #030712;
+	--color-app-elevated: #0f172a;
+	--color-app-border: rgba(255, 255, 255, 0.06);
+	--font-sans: "Plus Jakarta Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif,
+		"Apple Color Emoji", "Segoe UI Emoji";
+	--font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+}
+
+@layer base {
+	html {
+		@apply scroll-smooth antialiased;
+	}
+	body {
+		@apply min-h-screen bg-app-bg font-sans text-slate-400;
+	}
+}
+
+.bg-app-grid {
+	background-color: var(--color-app-bg);
+	background-image: linear-gradient(
+			90deg,
+			rgba(255, 90, 45, 0.05) 1px,
+			transparent 1px
+		),
+		linear-gradient(180deg, rgba(255, 90, 45, 0.05) 1px, transparent 1px);
+	background-size: 48px 48px;
+	mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 20%, transparent 100%);
+	-webkit-mask-image: radial-gradient(
+		ellipse 80% 70% at 50% 0%,
+		#000 20%,
+		transparent 100%
+	);
+}
+
+.glass-header {
+	@apply border-b border-white/[0.06] bg-app-bg/75 backdrop-blur-xl;
+}
+
+.glass-card {
+	@apply rounded-2xl border border-white/[0.06] bg-app-elevated/60 backdrop-blur-md transition-all duration-300;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+.glass-card:hover {
+	@apply border-brand/35 bg-app-elevated/80;
+	box-shadow: 0 20px 40px -24px rgba(255, 90, 45, 0.28);
+}
+
+.glass-card-icon {
+	@apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-sm font-bold text-brand-bright transition-all duration-300;
+}
+.group:hover .glass-card-icon {
+	@apply border-brand/45 bg-brand/15 text-brand-bright;
+	box-shadow: 0 8px 24px -8px rgba(255, 90, 45, 0.4);
+}
+
+.doc-prose pre {
+	@apply relative rounded-xl border border-white/[0.08] bg-app-elevated/90 p-4 pt-10 text-sm leading-relaxed overflow-x-auto;
+}
+.doc-prose pre > code {
+	@apply block whitespace-pre text-[13px] text-slate-100 bg-transparent p-0 font-mono;
+}
+.doc-prose :not(pre) > code {
+	@apply rounded-md bg-slate-800/80 px-1.5 py-0.5 text-[0.9em] text-brand-muted font-mono;
+}
+.doc-prose h2 {
+	@apply mt-12 border-b border-white/[0.06] pb-2 text-brand-bright;
+}
+.doc-prose h3 {
+	@apply mt-8 text-slate-100;
+}
+.doc-prose a {
+	@apply text-brand underline-offset-2 hover:text-brand-bright;
+}
+.doc-prose table {
+	@apply w-full text-sm;
+}
+.doc-prose th,
+.doc-prose td {
+	@apply border border-white/[0.08] px-3 py-2 text-left;
+}
+.doc-prose th {
+	@apply bg-app-elevated text-slate-300;
+}
+.doc-prose strong {
+	@apply text-slate-200;
+}

@@ -1,0 +1,43 @@
+---
+/* 为 .doc-prose 内所有 pre 代码块注入「复制」按钮 */
+---
+
+<script is:inline>
+	(function () {
+		function enhance() {
+			document.querySelectorAll('.doc-prose pre').forEach(function (pre) {
+				if (pre.querySelector('[data-copy-btn]')) return;
+				var code = pre.querySelector('code');
+				if (!code) return;
+
+				var btn = document.createElement('button');
+				btn.type = 'button';
+				btn.setAttribute('data-copy-btn', '');
+				btn.textContent = '复制';
+				btn.className =
+					'absolute right-2 top-2 rounded-lg border border-white/10 bg-slate-800/90 px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-[#ff5a2d]/55 hover:text-[#ff9a6b] transition-colors';
+
+				btn.addEventListener('click', function () {
+					var text = code.innerText || '';
+					if (navigator.clipboard && navigator.clipboard.writeText) {
+						navigator.clipboard.writeText(text).then(function () {
+							btn.textContent = '已复制';
+							setTimeout(function () {
+								btn.textContent = '复制';
+							}, 2000);
+						});
+					}
+				});
+
+				pre.appendChild(btn);
+			});
+		}
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', enhance);
+		} else {
+			enhance();
+		}
+		document.addEventListener('astro:page-load', enhance);
+	})();
+</script>
