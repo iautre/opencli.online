@@ -1,35 +1,55 @@
 ---
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
+import {
+	getRelativeLocaleUrl,
+	getAbsoluteLocaleUrlList,
+	getAbsoluteLocaleUrl,
+	toCodes,
+} from 'astro:i18n';
+import { i18n } from 'astro:config/client';
+import { t, type AppLocale } from '../i18n/ui';
 
 interface Props {
 	title: string;
 	description?: string;
-	/** 逗号分隔关键词，供 meta keywords 使用 */
 	keywords?: string;
-	/** Open Graph 类型：文档页建议使用 article */
 	ogType?: 'website' | 'article';
-	/** 为 true 时不希望被索引（预览环境等） */
 	noindex?: boolean;
-	/** 文档页传入当前文档标题，用于面包屑结构化数据 */
 	breadcrumbCurrent?: string;
+	/** 用于 hreflang / 语言切换，如 docs/enterprise；首页不传或传空字符串 */
+	i18nPath?: string;
 }
+
+const locale = (Astro.currentLocale ?? 'zh-CN') as AppLocale;
+const labels = t(locale);
 
 const {
 	title,
-	description = 'OpenCLI Online — 多平台 CLI 文档：安装、配置、命令说明与官方链接。',
-	keywords = 'OpenCLI,CLI,命令行,企业微信,wecom-cli,飞书,钉钉,Slack,文档,opencli.online',
+	description = labels.defaultDescription,
+	keywords = labels.defaultKeywords,
 	ogType = 'website',
 	noindex = false,
 	breadcrumbCurrent,
+	i18nPath = '',
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://opencli.online/');
 const canonicalHref = new URL(Astro.url.pathname, site).href;
 
 const ogImage = new URL('/favicon.svg', site).href;
-const docLinks = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const docPrefix = locale === 'en' ? 'en/' : 'zh/';
+const docLinks = (await getCollection('docs'))
+	.filter((d) => d.id.startsWith(docPrefix))
+	.sort((a, b) => a.data.order - b.data.order);
 const year = new Date().getFullYear();
+
+const homeHref = getRelativeLocaleUrl(locale, '');
+const platformsHref = `${homeHref}#platforms`;
+
+const localeCodes = toCodes(i18n?.locales ?? ['zh-CN', 'en']);
+const alternateAbs = getAbsoluteLocaleUrlList(i18nPath);
+const xDefaultHref = alternateAbs[0] ?? canonicalHref;
 
 const graph: Record<string, unknown>[] = [
 	{
@@ -37,9 +57,8 @@ const graph: Record<string, unknown>[] = [
 		'@id': `${site.href}#website`,
 		name: 'OpenCLI Online',
 		url: site.href,
-		description:
-			'多平台命令行工具文档：企业通用、飞书、钉钉、企业微信（wecom-cli）、Slack 等安装与命令参考。',
-		inLanguage: 'zh-CN',
+		description: labels.structuredWebsiteDesc,
+		inLanguage: labels.lang,
 	},
 	{
 		'@type': 'WebPage',
@@ -47,7 +66,7 @@ const graph: Record<string, unknown>[] = [
 		url: canonicalHref,
 		name: title,
 		description,
-		inLanguage: 'zh-CN',
+		inLanguage: labels.lang,
 		isPartOf: { '@id': `${site.href}#website` },
 	},
 ];
@@ -60,8 +79,8 @@ if (breadcrumbCurrent) {
 			{
 				'@type': 'ListItem',
 				position: 1,
-				name: '首页',
-				item: site.href,
+				name: labels.breadcrumbHome,
+				item: getAbsoluteLocaleUrl(locale, ''),
 			},
 			{
 				'@type': 'ListItem',
@@ -79,7 +98,7 @@ if (ogType === 'article') {
 		'@id': `${canonicalHref}#article`,
 		headline: title.replace(/\s*\|\s*OpenCLI Online\s*$/, ''),
 		description,
-		inLanguage: 'zh-CN',
+		inLanguage: labels.lang,
 		mainEntityOfPage: { '@id': `${canonicalHref}#webpage` },
 		isPartOf: { '@id': `${site.href}#website` },
 		publisher: {
@@ -94,10 +113,13 @@ const structuredData = {
 	'@context': 'https://schema.org',
 	'@graph': graph,
 };
+
+const otherLocale: AppLocale = locale === 'en' ? 'zh-CN' : 'en';
+const switchHref = getRelativeLocaleUrl(otherLocale, i18nPath);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={labels.htmlLang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -109,7 +131,12 @@ const structuredData = {
 			rel="stylesheet"
 		/>
 		<link rel="canonical" href={canonicalHref} />
-		<link rel="alternate" hreflang="zh-CN" href={canonicalHref} />
+		{
+			localeCodes.map((code, i) => (
+				<link rel="alternate" hreflang={code} href={alternateAbs[i]} />
+			))
+		}
+		<link rel="alternate" hreflang="x-default" href={xDefaultHref} />
 		<meta name="theme-color" content="#030712" />
 		<meta name="description" content={description} />
 		{keywords ? <meta name="keywords" content={keywords} /> : null}
@@ -125,7 +152,7 @@ const structuredData = {
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalHref} />
 		<meta property="og:type" content={ogType} />
-		<meta property="og:locale" content="zh_CN" />
+		<meta property="og:locale" content={labels.ogLocale} />
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:alt" content="OpenCLI Online" />
 
@@ -143,9 +170,9 @@ const structuredData = {
 				class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6"
 			>
 				<a
-					href="/"
+					href={homeHref}
 					class="group flex items-center gap-3 tracking-tight"
-					aria-label="OpenCLI Online 首页"
+					aria-label={labels.logoAria}
 				>
 					<span
 						class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-gradient-to-br from-brand/20 to-brand-dim/30 text-brand-bright shadow-lg shadow-brand/10"
@@ -168,17 +195,25 @@ const structuredData = {
 				</a>
 				<nav
 					class="flex items-center gap-1 text-sm text-slate-400 sm:gap-2"
-					aria-label="主导航"
+					aria-label={locale === 'en' ? 'Main' : '主导航'}
 				>
 					<a
-						href="/"
+						href={homeHref}
 						class="rounded-lg px-3 py-2 font-medium transition-colors hover:bg-white/[0.06] hover:text-brand-bright"
-						>首页</a
+						>{labels.navHome}</a
 					>
 					<a
-						href="/#platforms"
+						href={platformsHref}
 						class="rounded-lg px-3 py-2 font-medium transition-colors hover:bg-white/[0.06] hover:text-brand-bright"
-						>平台文档</a
+						>{labels.navDocs}</a
+					>
+					<span class="mx-1 hidden h-4 w-px bg-white/10 sm:inline-block" aria-hidden="true"
+					></span>
+					<a
+						href={switchHref}
+						class="rounded-lg px-3 py-2 font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-brand-bright"
+						hreflang={otherLocale === 'en' ? 'en' : 'zh-CN'}
+						>{otherLocale === 'en' ? labels.langEn : labels.langZh}</a
 					>
 				</nav>
 			</div>
@@ -192,52 +227,55 @@ const structuredData = {
 					<div class="lg:col-span-4">
 						<p class="font-semibold text-slate-100">OpenCLI Online</p>
 						<p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-500">
-							多平台命令行工具文档：安装步骤、配置说明与全量命令参考，静态托管、便于检索。
+							{labels.footerTagline}
 						</p>
 					</div>
 					<div class="lg:col-span-2">
 						<h2 class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
-							站点
+							{labels.footerSite}
 						</h2>
 						<ul class="mt-4 space-y-2.5 text-sm">
 							<li>
 								<a
-									href="/"
+									href={homeHref}
 									class="text-slate-400 transition-colors hover:text-brand-bright"
-									>首页</a
+									>{labels.navHome}</a
 								>
 							</li>
 							<li>
 								<a
-									href="/#platforms"
+									href={platformsHref}
 									class="text-slate-400 transition-colors hover:text-brand-bright"
-									>平台文档</a
+									>{labels.footerPlatforms}</a
 								>
 							</li>
 						</ul>
 					</div>
 					<div class="lg:col-span-4">
 						<h2 class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
-							CLI 文档
+							{labels.footerCliDocs}
 						</h2>
 						<ul class="mt-4 grid gap-2.5 text-sm sm:grid-cols-2 sm:gap-x-6">
 							{
-								docLinks.map((d) => (
-									<li>
-										<a
-											href={`/docs/${d.id}/`}
-											class="block text-slate-400 transition-colors hover:text-brand-bright"
-										>
-											{d.data.title}
-										</a>
-									</li>
-								))
+								docLinks.map((d) => {
+									const slug = d.id.replace(docPrefix, '');
+									return (
+										<li>
+											<a
+												href={getRelativeLocaleUrl(locale, `docs/${slug}`)}
+												class="block text-slate-400 transition-colors hover:text-brand-bright"
+											>
+												{d.data.title}
+											</a>
+										</li>
+									);
+								})
 							}
 						</ul>
 					</div>
 					<div class="lg:col-span-2">
 						<h2 class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
-							技术
+							{labels.footerTech}
 						</h2>
 						<ul class="mt-4 space-y-2.5 text-sm">
 							<li>
@@ -265,9 +303,14 @@ const structuredData = {
 					class="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"
 				>
 					<p>
-						© {year} OpenCLI Online · <span class="text-slate-600">opencli.online</span>
+						© {year} OpenCLI Online ·{' '}
+						<a
+							href={new URL('/', site).href}
+							class="text-slate-600 transition-colors hover:text-brand-bright"
+							>opencli.online</a
+						>
 					</p>
-					<p class="text-slate-600">文档仅供查阅；命令行为以各工具发行版为准。</p>
+					<p class="text-slate-600">{labels.footerLegal}</p>
 				</div>
 			</div>
 		</footer>

@@ -1,8 +1,13 @@
 ---
-/* 为 .doc-prose 内所有 pre 代码块注入「复制」按钮 */
+interface Props {
+	copyLabel?: string;
+	copiedLabel?: string;
+}
+
+const { copyLabel = '复制', copiedLabel = '已复制' } = Astro.props;
 ---
 
-<script is:inline>
+<script is:inline define:vars={{ copyLabel, copiedLabel }}>
 	(function () {
 		function enhance() {
 			document.querySelectorAll('.doc-prose pre').forEach(function (pre) {
@@ -13,7 +18,7 @@
 				var btn = document.createElement('button');
 				btn.type = 'button';
 				btn.setAttribute('data-copy-btn', '');
-				btn.textContent = '复制';
+				btn.textContent = copyLabel;
 				btn.className =
 					'absolute right-2 top-2 rounded-lg border border-white/10 bg-slate-800/90 px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-[#ff5a2d]/55 hover:text-[#ff9a6b] transition-colors';
 
@@ -21,9 +26,9 @@
 					var text = code.innerText || '';
 					if (navigator.clipboard && navigator.clipboard.writeText) {
 						navigator.clipboard.writeText(text).then(function () {
-							btn.textContent = '已复制';
+							btn.textContent = copiedLabel;
 							setTimeout(function () {
-								btn.textContent = '复制';
+								btn.textContent = copyLabel;
 							}, 2000);
 						});
 					}

@@ -4,10 +4,21 @@ import sitemap from '@astrojs/sitemap';
 
 import tailwindcss from '@tailwindcss/vite';
 
+/** canonical 站点根 URL（无末尾 /）。可用环境变量 SITE_URL 覆盖，例如 fork 或预览域名 */
+const site = (process.env.SITE_URL ?? 'https://opencli.online').replace(/\/$/, '');
+const siteHome = `${site}/`;
+
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://opencli.online',
+	site,
 	trailingSlash: 'always',
+	i18n: {
+		defaultLocale: 'zh-CN',
+		locales: ['zh-CN', 'en'],
+		routing: {
+			prefixDefaultLocale: false,
+		},
+	},
 	integrations: [
 		sitemap({
 			changefreq: 'weekly',
@@ -17,11 +28,12 @@ export default defineConfig({
 				defaultLocale: 'zh-CN',
 				locales: {
 					'zh-CN': 'zh-CN',
+					en: 'en',
 				},
 			},
 			serialize(item) {
 				const u = item.url;
-				if (u === 'https://opencli.online/') {
+				if (u === siteHome || u === `${site}/en/`) {
 					return { ...item, priority: 1, changefreq: 'weekly' };
 				}
 				if (u.includes('/docs/')) {

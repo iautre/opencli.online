@@ -2,13 +2,21 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CopyCodeButtons from '../../components/CopyCodeButtons.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t } from '../../i18n/ui';
+
+const locale = Astro.currentLocale ?? 'zh-CN';
+const labels = t(locale);
 
 export async function getStaticPaths() {
+	const docPrefix = 'zh/';
 	const docs = await getCollection('docs');
-	return docs.map((entry) => ({
-		params: { slug: entry.id },
-		props: { entry },
-	}));
+	return docs
+		.filter((e) => e.id.startsWith(docPrefix))
+		.map((entry) => ({
+			params: { slug: entry.id.replace(docPrefix, '') },
+			props: { entry },
+		}));
 }
 
 interface Props {
@@ -17,14 +25,16 @@ interface Props {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const slug = entry.id.replace('zh/', '');
 ---
 
 <BaseLayout
 	title={`${entry.data.title} | OpenCLI Online`}
 	description={entry.data.description}
-	keywords={`${entry.data.platform},CLI,命令行,${entry.data.title},OpenCLI Online,opencli.online`}
+	keywords={`${entry.data.platform},CLI,${locale === 'en' ? 'command line' : '命令行'},${entry.data.title},OpenCLI Online,opencli.online`}
 	ogType="article"
 	breadcrumbCurrent={entry.data.title}
+	i18nPath={`docs/${slug}`}
 >
 	<div class="relative mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
 		<div
@@ -33,9 +43,11 @@ const { Content } = await render(entry);
 		>
 		</div>
 		<nav class="relative text-sm text-slate-500">
-			<a href="/" class="transition-colors hover:text-brand-bright">首页</a>
+			<a href={getRelativeLocaleUrl(locale, '')} class="transition-colors hover:text-brand-bright"
+				>{labels.breadcrumbHome}</a
+			>
 			<span class="mx-2 text-slate-600">/</span>
-			<span class="text-slate-400">文档</span>
+			<span class="text-slate-400">{labels.breadcrumbDocs}</span>
 		</nav>
 		<p
 			class="relative mt-6 text-xs font-bold uppercase tracking-[0.15em] text-brand/90"
@@ -57,5 +69,5 @@ const { Content } = await render(entry);
 			<Content />
 		</article>
 	</div>
-	<CopyCodeButtons />
+	<CopyCodeButtons copyLabel={labels.copyBtn} copiedLabel={labels.copiedBtn} />
 </BaseLayout>
