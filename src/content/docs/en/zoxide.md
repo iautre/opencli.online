@@ -107,6 +107,6 @@ zoxide query --list --score | head -10
 
 ## Related tools
 
-- [fzf](https://opencli.online/en/docs/fzf/): UI behind `zi`
-- [fd](https://opencli.online/en/docs/fd/): find directories by name
+- [fzf](https://opencli.online/docs/fzf/): UI behind `zi`
+- [fd](https://opencli.online/docs/fd/): find directories by name
 - `z.sh` / `autojump`: similar tools

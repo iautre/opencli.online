@@ -99,6 +99,6 @@ echo "service is up"
 
 ## 相关工具
 
-- [httpie](https://opencli.online/docs/httpie/)：更易读的 HTTP 命令行客户端
-- [jq](https://opencli.online/docs/jq/)：解析 JSON 响应
+- [httpie](https://opencli.online/zh/docs/httpie/)：更易读的 HTTP 命令行客户端
+- [jq](https://opencli.online/zh/docs/jq/)：解析 JSON 响应
 - `wget`：下载与镜像工具

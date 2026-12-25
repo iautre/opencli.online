@@ -85,6 +85,6 @@ cd "$(fd -t d -d 3 | fzf)"
 
 ## 相关工具
 
-- [fd](https://opencli.online/docs/fd/)：更快的候选来源
-- [bat](https://opencli.online/docs/bat/)：预览文件内容
-- [zoxide](https://opencli.online/docs/zoxide/)：配合 fzf 的 `zi` 交互跳转
+- [fd](https://opencli.online/zh/docs/fd/)：更快的候选来源
+- [bat](https://opencli.online/zh/docs/bat/)：预览文件内容
+- [zoxide](https://opencli.online/zh/docs/zoxide/)：配合 fzf 的 `zi` 交互跳转

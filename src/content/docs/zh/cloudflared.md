@@ -100,6 +100,6 @@ docker run -d --name cloudflared --restart unless-stopped \
 
 ## 相关工具
 
-- [docker](https://opencli.online/docs/docker/)：容器化运行 cloudflared
-- [curl](https://opencli.online/docs/curl/)：验证隧道后的 HTTP 响应
+- [docker](https://opencli.online/zh/docs/docker/)：容器化运行 cloudflared
+- [curl](https://opencli.online/zh/docs/curl/)：验证隧道后的 HTTP 响应
 - `ngrok`、`frp`：同类内网穿透工具

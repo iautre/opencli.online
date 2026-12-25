@@ -109,5 +109,5 @@ PY
 ## 相关工具
 
 - `pip` / `pipx` / `poetry`：传统 Python 依赖管理方案
-- [pnpm](https://opencli.online/docs/pnpm/)：思路相近的 JS 包管理器
-- [mise](https://opencli.online/docs/mise/)：统一管理 Python、Node 等运行时版本
+- [pnpm](https://opencli.online/zh/docs/pnpm/)：思路相近的 JS 包管理器
+- [mise](https://opencli.online/zh/docs/mise/)：统一管理 Python、Node 等运行时版本

@@ -86,6 +86,6 @@ rg -o 'v\d+\.\d+\.\d+' CHANGELOG.md | sort -u
 
 ## Related tools
 
-- [fd](https://opencli.online/en/docs/fd/): find files by name or extension
+- [fd](https://opencli.online/docs/fd/): find files by name or extension
 - `ast-grep`: syntax-tree aware search and rewrite
 - `grep`, `ag` (the silver searcher): older alternatives

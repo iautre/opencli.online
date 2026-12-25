@@ -102,6 +102,6 @@ GH_TOKEN="$GITHUB_TOKEN" gh pr view 123 --json state,title
 
 ## 相关工具
 
-- [git](https://opencli.online/docs/git/)：本地版本控制
-- [lazygit](https://opencli.online/docs/lazygit/)：终端 Git 图形界面
-- [jq](https://opencli.online/docs/jq/)：配合 `gh ... --json` 做复杂输出处理
+- [git](https://opencli.online/zh/docs/git/)：本地版本控制
+- [lazygit](https://opencli.online/zh/docs/lazygit/)：终端 Git 图形界面
+- [jq](https://opencli.online/zh/docs/jq/)：配合 `gh ... --json` 做复杂输出处理

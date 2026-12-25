@@ -107,6 +107,6 @@ zoxide query --list --score | head -10
 
 ## 相关工具
 
-- [fzf](https://opencli.online/docs/fzf/)：`zi` 的交互界面
-- [fd](https://opencli.online/docs/fd/)：按名称查找目录
+- [fzf](https://opencli.online/zh/docs/fzf/)：`zi` 的交互界面
+- [fd](https://opencli.online/zh/docs/fd/)：按名称查找目录
 - `z.sh` / `autojump`：同类工具

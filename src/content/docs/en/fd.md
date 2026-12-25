@@ -91,6 +91,6 @@ fd -e zip -x unzip -d '{.}' '{}'
 
 ## Related tools
 
-- [ripgrep](https://opencli.online/en/docs/ripgrep/): search inside file contents
-- [fzf](https://opencli.online/en/docs/fzf/): interactively filter `fd` output
+- [ripgrep](https://opencli.online/docs/ripgrep/): search inside file contents
+- [fzf](https://opencli.online/docs/fzf/): interactively filter `fd` output
 - `find`: POSIX standard tool

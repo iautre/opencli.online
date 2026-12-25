@@ -104,5 +104,5 @@ node -v && npm -v && which node
 ## Related tools
 
 - `fnm`, `volta`: faster Node version managers
-- [mise](https://opencli.online/en/docs/mise/): one manager for many runtimes and tasks
-- [pnpm](https://opencli.online/en/docs/pnpm/): Node package manager
+- [mise](https://opencli.online/docs/mise/): one manager for many runtimes and tasks
+- [pnpm](https://opencli.online/docs/pnpm/): Node package manager

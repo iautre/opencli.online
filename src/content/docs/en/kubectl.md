@@ -110,4 +110,4 @@ kubectl delete jobs -n prod --field-selector=status.successful=1
 - `helm`: package manager for Kubernetes
 - `k9s`: terminal UI for Kubernetes
 - `kind` / `minikube`: local test clusters
-- [docker](https://opencli.online/en/docs/docker/): build images locally
+- [docker](https://opencli.online/docs/docker/): build images locally

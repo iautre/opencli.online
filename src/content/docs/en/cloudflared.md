@@ -100,6 +100,6 @@ docker run -d --name cloudflared --restart unless-stopped \
 
 ## Related tools
 
-- [docker](https://opencli.online/en/docs/docker/): run cloudflared as a container
-- [curl](https://opencli.online/en/docs/curl/): verify responses through the tunnel
+- [docker](https://opencli.online/docs/docker/): run cloudflared as a container
+- [curl](https://opencli.online/docs/curl/): verify responses through the tunnel
 - `ngrok`, `frp`: alternative tunneling tools

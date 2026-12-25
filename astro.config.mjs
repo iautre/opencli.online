@@ -16,8 +16,8 @@ export default defineConfig({
   trailingSlash: 'always',
 
   i18n: {
-      defaultLocale: 'zh-CN',
-      locales: ['zh-CN', 'en'],
+      defaultLocale: 'en',
+      locales: ['en', { path: 'zh', codes: ['zh-CN'] }],
       routing: {
           prefixDefaultLocale: false,
       },
@@ -29,15 +29,15 @@ export default defineConfig({
           priority: 0.75,
           lastmod: new Date(),
           i18n: {
-              defaultLocale: 'zh-CN',
+              defaultLocale: 'en',
               locales: {
-                  'zh-CN': 'zh-CN',
                   en: 'en',
+                  zh: 'zh-CN',
               },
           },
           serialize(item) {
               const u = item.url;
-              if (u === siteHome || u === `${site}/en/`) {
+              if (u === siteHome || u === `${site}/zh/`) {
                   return { ...item, priority: 1, changefreq: 'weekly' };
               }
               if (u.includes('/docs/')) {

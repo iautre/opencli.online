@@ -83,6 +83,6 @@ yq ea '[.] | length' multi.yaml
 
 ## Related tools
 
-- [jq](https://opencli.online/en/docs/jq/): JSON processing
+- [jq](https://opencli.online/docs/jq/): JSON processing
 - `dasel`: unified querying for JSON / YAML / TOML / XML / CSV
-- [ripgrep](https://opencli.online/en/docs/ripgrep/): locate files before editing with yq
+- [ripgrep](https://opencli.online/docs/ripgrep/): locate files before editing with yq

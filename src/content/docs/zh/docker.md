@@ -133,5 +133,5 @@ docker builder prune
 ## 相关工具
 
 - `podman`：无守护进程的容器引擎
-- [kubectl](https://opencli.online/docs/kubectl/)：在 Kubernetes 中编排容器
-- [wrangler](https://opencli.online/docs/wrangler/)：Cloudflare Workers 部署
+- [kubectl](https://opencli.online/zh/docs/kubectl/)：在 Kubernetes 中编排容器
+- [wrangler](https://opencli.online/zh/docs/wrangler/)：Cloudflare Workers 部署

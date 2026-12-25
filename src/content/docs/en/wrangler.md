@@ -121,6 +121,6 @@ npx wrangler types
 
 ## Related tools
 
-- [cloudflared](https://opencli.online/en/docs/cloudflared/): Cloudflare Tunnel
-- [pnpm](https://opencli.online/en/docs/pnpm/): manage wrangler as a project dependency
+- [cloudflared](https://opencli.online/docs/cloudflared/): Cloudflare Tunnel
+- [pnpm](https://opencli.online/docs/pnpm/): manage wrangler as a project dependency
 - `npm create cloudflare@latest`: scaffold new Workers projects

@@ -123,6 +123,6 @@ mise doctor
 ## 相关工具
 
 - `asdf`：插件式版本管理器，mise 兼容其 `.tool-versions`
-- [nvm](https://opencli.online/docs/nvm/)：Node 专用版本管理
-- [uv](https://opencli.online/docs/uv/)：Python 包与版本管理
-- [pnpm](https://opencli.online/docs/pnpm/)：Node 包管理
+- [nvm](https://opencli.online/zh/docs/nvm/)：Node 专用版本管理
+- [uv](https://opencli.online/zh/docs/uv/)：Python 包与版本管理
+- [pnpm](https://opencli.online/zh/docs/pnpm/)：Node 包管理

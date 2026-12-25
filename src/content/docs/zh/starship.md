@@ -120,4 +120,4 @@ starship preset plain-text-symbols -o ~/.config/starship.toml
 
 - `powerlevel10k`：zsh 专属的快速提示符主题
 - `oh-my-posh`：另一款跨 shell 提示符引擎
-- [fzf](https://opencli.online/docs/fzf/)：终端交互增强
+- [fzf](https://opencli.online/zh/docs/fzf/)：终端交互增强

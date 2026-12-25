@@ -103,6 +103,6 @@ lazygit -p ~/app/coding/opencli.online
 
 ## 相关工具
 
-- [git](https://opencli.online/docs/git/)：底层命令，遇到复杂操作可随时退回命令行
-- [gh](https://opencli.online/docs/gh/)：PR / Issue / Release
+- [git](https://opencli.online/zh/docs/git/)：底层命令，遇到复杂操作可随时退回命令行
+- [gh](https://opencli.online/zh/docs/gh/)：PR / Issue / Release
 - `gitui`、`tig`：其他终端 Git 界面

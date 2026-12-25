@@ -6,22 +6,22 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { t, categoryOrder } from '../../../i18n/ui';
 import { SITE_UPDATED } from '../../../data/site';
 
-const locale = Astro.currentLocale ?? 'en';
+const locale = Astro.currentLocale ?? 'zh-CN';
 const labels = t(locale);
-const docPrefix = 'en/';
+const docPrefix = 'zh/';
 const homeHref = getRelativeLocaleUrl(locale, '');
 const toolsHref = `${homeHref}#platforms`;
 
 export async function getStaticPaths() {
 	const docs = (await getCollection('docs'))
-		.filter((e) => e.id.startsWith('en/'))
+		.filter((e) => e.id.startsWith('zh/'))
 		.sort((a, b) => {
 			const ca = categoryOrder.indexOf(a.data.category);
 			const cb = categoryOrder.indexOf(b.data.category);
 			return ca - cb || a.data.order - b.data.order;
 		});
 	return docs.map((entry, i) => ({
-		params: { slug: entry.id.replace('en/', '') },
+		params: { slug: entry.id.replace('zh/', '') },
 		props: { entry, prev: docs[i - 1] ?? null, next: docs[i + 1] ?? null },
 	}));
 }
@@ -35,13 +35,13 @@ interface Props {
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const slugOf = (e: CollectionEntry<'docs'>) => e.id.replace(docPrefix, '');
-const metaDescription = `${entry.data.description} ${labels.docMetaSuffix}`;
+const metaDescription = `${entry.data.description}${labels.docMetaSuffix}`;
 ---
 
 <BaseLayout
-	title={`${entry.data.title} — ${labels.docTitleSuffix} | OpenCLI Online`}
+	title={`${entry.data.title} ${labels.docTitleSuffix} | OpenCLI Online`}
 	description={metaDescription}
-	keywords={`${entry.data.title},CLI,command line,${labels.categories[entry.data.category]},${entry.data.title} commands,cheat sheet,OpenCLI Online,opencli.online`}
+	keywords={`${entry.data.title},CLI,命令行,${labels.categories[entry.data.category]},${entry.data.title} 命令速查,命令安装,OpenCLI Online,opencli.online`}
 	ogType="article"
 	breadcrumbCurrent={entry.data.title}
 	i18nPath={`docs/${slugOf(entry)}`}
@@ -91,7 +91,7 @@ const metaDescription = `${entry.data.description} ${labels.docMetaSuffix}`;
 						rel="noopener noreferrer"
 						class="text-slate-500 underline decoration-slate-700 underline-offset-4 transition-colors hover:text-brand-bright"
 					>
-						Official repository / docs ↗
+						官方仓库 / 文档 ↗
 					</a>
 				</p>
 			)

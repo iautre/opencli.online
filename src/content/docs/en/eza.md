@@ -82,4 +82,4 @@ eza -lah --git -r --sort=modified | head -20
 
 - `lsd`: another modern ls replacement
 - `tree`: classic directory tree
-- [bat](https://opencli.online/en/docs/bat/): view file contents
+- [bat](https://opencli.online/docs/bat/): view file contents

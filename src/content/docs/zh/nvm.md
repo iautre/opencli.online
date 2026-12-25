@@ -104,5 +104,5 @@ node -v && npm -v && which node
 ## 相关工具
 
 - `fnm`、`volta`：更快的 Node 版本管理器
-- [mise](https://opencli.online/docs/mise/)：同时管理多种运行时与任务
-- [pnpm](https://opencli.online/docs/pnpm/)：Node 包管理器
+- [mise](https://opencli.online/zh/docs/mise/)：同时管理多种运行时与任务
+- [pnpm](https://opencli.online/zh/docs/pnpm/)：Node 包管理器

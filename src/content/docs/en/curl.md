@@ -99,6 +99,6 @@ echo "service is up"
 
 ## Related tools
 
-- [httpie](https://opencli.online/en/docs/httpie/): a more human-friendly HTTP client
-- [jq](https://opencli.online/en/docs/jq/): parse JSON responses
+- [httpie](https://opencli.online/docs/httpie/): a more human-friendly HTTP client
+- [jq](https://opencli.online/docs/jq/): parse JSON responses
 - `wget`: downloader and mirroring tool

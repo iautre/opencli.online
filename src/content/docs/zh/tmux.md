@@ -122,4 +122,4 @@ run '~/.tmux/plugins/tpm/tpm'
 
 - `zellij`：自带布局与插件系统的现代终端复用器
 - `tmuxp` / `tmuxinator`：用 YAML 声明式管理项目会话
-- [fzf](https://opencli.online/docs/fzf/)：在 tmux 弹窗中做选择
+- [fzf](https://opencli.online/zh/docs/fzf/)：在 tmux 弹窗中做选择

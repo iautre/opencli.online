@@ -108,4 +108,4 @@ Clone TPM (`git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`),
 
 - `zellij`: modern multiplexer with layouts and plugins
 - `tmuxp` / `tmuxinator`: declarative project sessions
-- [fzf](https://opencli.online/en/docs/fzf/): fzf popups inside tmux
+- [fzf](https://opencli.online/docs/fzf/): fzf popups inside tmux

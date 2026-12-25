@@ -105,5 +105,5 @@ On slow networks, configure a PyPI mirror via the `UV_DEFAULT_INDEX` environment
 ## Related tools
 
 - `pip` / `pipx` / `poetry`: traditional Python dependency tooling
-- [pnpm](https://opencli.online/en/docs/pnpm/): similar philosophy for JavaScript
-- [mise](https://opencli.online/en/docs/mise/): manage Python, Node, and other runtimes together
+- [pnpm](https://opencli.online/docs/pnpm/): similar philosophy for JavaScript
+- [mise](https://opencli.online/docs/mise/): manage Python, Node, and other runtimes together

@@ -96,6 +96,6 @@ http --print=h --follow https://opencli.online/
 
 ## 相关工具
 
-- [curl](https://opencli.online/docs/curl/)：更底层的传输工具，几乎所有环境都有
-- [jq](https://opencli.online/docs/jq/)：处理返回的 JSON
+- [curl](https://opencli.online/zh/docs/curl/)：更底层的传输工具，几乎所有环境都有
+- [jq](https://opencli.online/zh/docs/jq/)：处理返回的 JSON
 - `wget`：文件下载

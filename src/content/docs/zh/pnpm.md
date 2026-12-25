@@ -113,5 +113,5 @@ pnpm store prune
 ## 相关工具
 
 - `npm` / `yarn` / `bun`：其他 JS 包管理器
-- [uv](https://opencli.online/docs/uv/)：Python 版的同类快工具
-- [mise](https://opencli.online/docs/mise/)：统一管理 Node / pnpm 版本
+- [uv](https://opencli.online/zh/docs/uv/)：Python 版的同类快工具
+- [mise](https://opencli.online/zh/docs/mise/)：统一管理 Node / pnpm 版本

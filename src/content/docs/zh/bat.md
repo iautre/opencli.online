@@ -82,6 +82,6 @@ alias cat='bat --paging=never'
 
 ## 相关工具
 
-- [ripgrep](https://opencli.online/docs/ripgrep/)：内容搜索
-- [fzf](https://opencli.online/docs/fzf/)：用 bat 做预览
+- [ripgrep](https://opencli.online/zh/docs/ripgrep/)：内容搜索
+- [fzf](https://opencli.online/zh/docs/fzf/)：用 bat 做预览
 - `delta`：Git diff 语法高亮分页器

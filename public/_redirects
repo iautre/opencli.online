@@ -1,0 +1,3 @@
+# Legacy English routes (from when Chinese was the default at /) -> English root
+/en/    /       301
+/en/*   /:splat 301

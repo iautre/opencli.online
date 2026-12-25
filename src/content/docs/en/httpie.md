@@ -96,6 +96,6 @@ http --print=h --follow https://opencli.online/
 
 ## Related tools
 
-- [curl](https://opencli.online/en/docs/curl/): lower-level transfer tool available almost everywhere
-- [jq](https://opencli.online/en/docs/jq/): process JSON responses
+- [curl](https://opencli.online/docs/curl/): lower-level transfer tool available almost everywhere
+- [jq](https://opencli.online/docs/jq/): process JSON responses
 - `wget`: file downloads

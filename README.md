@@ -2,9 +2,9 @@
 
 A static, bilingual directory of real open-source command-line tools with quick command references.
 
-- **Live site:** [https://opencli.online](https://opencli.online)
-- **English:** [https://opencli.online/en/](https://opencli.online/en/)
-- **中文文档:** [README.zh-CN.md](./README.zh-CN.md)
+- **Live site (English, default):** [https://opencli.online](https://opencli.online)
+- **中文站点:** [https://opencli.online/zh/](https://opencli.online/zh/)
+- **中文 README:** [README.zh-CN.md](./README.zh-CN.md)
 
 ## Overview
 
@@ -18,7 +18,7 @@ OpenCLI Online covers **24 actively maintained open-source CLI tools**. Each too
 - A troubleshooting table of frequent errors
 - Links to related tools, plus previous / next navigation
 
-The site is fully static, pre-rendered at build time, and available in **Chinese** (site root) and **English** (`/en/`).
+The site is fully static, pre-rendered at build time, and available in **English** (the default, at the site root) and **Chinese** (`/zh/`).
 
 ## Tools covered
 
@@ -35,14 +35,15 @@ The site is fully static, pre-rendered at build time, and available in **Chinese
 
 | Route | Description |
 | --- | --- |
-| `/` | Chinese home — 24 tool cards grouped by category, FAQ |
-| `/en/` | English home |
-| `/docs/<tool>/` | Chinese tool reference (24 pages) |
-| `/en/docs/<tool>/` | English tool reference (24 pages) |
-| `/about/`, `/en/about/` | What the site is, scope, sources, disclaimer |
-| `/privacy/`, `/en/privacy/` | Data, cookies, ads, and analytics disclosure |
+| `/` | English home — 24 tool cards grouped by category, FAQ |
+| `/zh/` | Chinese home |
+| `/docs/<tool>/` | English tool reference (24 pages) |
+| `/zh/docs/<tool>/` | Chinese tool reference (24 pages) |
+| `/about/`, `/zh/about/` | What the site is, scope, sources, disclaimer |
+| `/privacy/`, `/zh/privacy/` | Data, cookies, ads, and analytics disclosure |
 | `/404.html` | Custom not-found page (`noindex`) |
 | `/sitemap-index.xml` | XML sitemap with `hreflang` alternates and `lastmod` |
+| `/_redirects` | 301 redirects from legacy `/en/*` URLs to the English root |
 | `/robots.txt` | Crawl rules, explicitly allowing search and AI crawlers |
 | `/llms.txt` | Compact Markdown index for LLMs and answer engines |
 | `/llms-full.txt` | Full text of all 48 tool pages for LLM ingestion |
@@ -175,8 +176,9 @@ Recommended section order (Chinese and English should mirror each other):
 
 ## Internationalization
 
-- Default locale is `zh-CN` at `/`; English lives at `/en/` (`prefixDefaultLocale: false`).
-- Tool slugs are identical across locales (`/docs/jq/` ↔ `/en/docs/jq/`).
+- Default locale is `en` at `/`; Chinese lives at `/zh/` (`prefixDefaultLocale: false`, mapped via `{ path: 'zh', codes: ['zh-CN'] }`).
+- Tool slugs are identical across locales (`/docs/jq/` ↔ `/zh/docs/jq/`).
+- Legacy `/en/*` URLs 301-redirect to their root equivalents via `public/_redirects`.
 - `BaseLayout` derives canonical, hreflang, language switcher links, and JSON-LD `inLanguage` from `i18nPath`.
 - UI copy and FAQ entries live in `src/i18n/ui.ts`; both locales are required by the `UiCopy` type.
 
@@ -184,7 +186,7 @@ Recommended section order (Chinese and English should mirror each other):
 
 - Google AdSense (`ca-pub-6843752129959482`) and Google Tag Manager (`GTM-KRC3FBX8`) are injected once in `src/layouts/BaseLayout.astro`.
 - `public/ads.txt` authorizes the AdSense publisher; keep it at the domain root.
-- `/privacy` and `/en/privacy` describe cookies, advertising, and analytics; update them if you change providers.
+- `/privacy` and `/zh/privacy` describe cookies, advertising, and analytics; update them if you change providers.
 
 ## Deployment
 

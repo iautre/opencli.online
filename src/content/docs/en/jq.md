@@ -94,6 +94,6 @@ jq -r 'select(.duration_ms > 1000) | "\(.path) \(.duration_ms)ms"' access.ndjson
 
 ## Related tools
 
-- [yq](https://opencli.online/en/docs/yq/): YAML / JSON / XML processor
+- [yq](https://opencli.online/docs/yq/): YAML / JSON / XML processor
 - `gron`: flatten JSON into grep-friendly assignments
 - `jb`, `fx`: interactive JSON viewers

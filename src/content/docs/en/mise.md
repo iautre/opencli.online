@@ -123,6 +123,6 @@ mise doctor
 ## Related tools
 
 - `asdf`: plugin-based version manager; mise reads `.tool-versions` too
-- [nvm](https://opencli.online/en/docs/nvm/): Node-only version manager
-- [uv](https://opencli.online/en/docs/uv/): Python packages and versions
-- [pnpm](https://opencli.online/en/docs/pnpm/): Node package manager
+- [nvm](https://opencli.online/docs/nvm/): Node-only version manager
+- [uv](https://opencli.online/docs/uv/): Python packages and versions
+- [pnpm](https://opencli.online/docs/pnpm/): Node package manager

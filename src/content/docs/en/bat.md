@@ -82,6 +82,6 @@ alias cat='bat --paging=never'
 
 ## Related tools
 
-- [ripgrep](https://opencli.online/en/docs/ripgrep/): content search
-- [fzf](https://opencli.online/en/docs/fzf/): use bat for previews
+- [ripgrep](https://opencli.online/docs/ripgrep/): content search
+- [fzf](https://opencli.online/docs/fzf/): use bat for previews
 - `delta`: syntax-highlighting pager for git diffs

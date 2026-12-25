@@ -32,14 +32,14 @@ export const GET: APIRoute = async () => {
 		'',
 	];
 
-	for (const d of zh) {
-		const slug = d.id.replace('zh/', '');
+	for (const d of en) {
+		const slug = d.id.replace('en/', '');
 		lines.push(
 			'================================================================================',
-			`# 中文 · ${d.data.title}`,
+			`# English · ${d.data.title}`,
 			`URL: ${SITE_URL}/docs/${slug}/`,
-			`English version: ${SITE_URL}/en/docs/${slug}/`,
-			`Category: ${t('zh-CN').categories[d.data.category]}`,
+			`Chinese version: ${SITE_URL}/zh/docs/${slug}/`,
+			`Category: ${t('en').categories[d.data.category]}`,
 			`Official: ${d.data.repo ?? 'n/a'}`,
 			`Summary: ${d.data.description}`,
 			'',
@@ -48,14 +48,14 @@ export const GET: APIRoute = async () => {
 		);
 	}
 
-	for (const d of en) {
-		const slug = d.id.replace('en/', '');
+	for (const d of zh) {
+		const slug = d.id.replace('zh/', '');
 		lines.push(
 			'================================================================================',
-			`# English · ${d.data.title}`,
-			`URL: ${SITE_URL}/en/docs/${slug}/`,
-			`Chinese version: ${SITE_URL}/docs/${slug}/`,
-			`Category: ${t('en').categories[d.data.category]}`,
+			`# 中文 · ${d.data.title}`,
+			`URL: ${SITE_URL}/zh/docs/${slug}/`,
+			`English version: ${SITE_URL}/docs/${slug}/`,
+			`Category: ${t('zh-CN').categories[d.data.category]}`,
 			`Official: ${d.data.repo ?? 'n/a'}`,
 			`Summary: ${d.data.description}`,
 			'',

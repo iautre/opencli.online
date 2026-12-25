@@ -133,5 +133,5 @@ docker builder prune
 ## Related tools
 
 - `podman`: daemonless container engine
-- [kubectl](https://opencli.online/en/docs/kubectl/): orchestrate containers in Kubernetes
-- [wrangler](https://opencli.online/en/docs/wrangler/): deploy to Cloudflare Workers
+- [kubectl](https://opencli.online/docs/kubectl/): orchestrate containers in Kubernetes
+- [wrangler](https://opencli.online/docs/wrangler/): deploy to Cloudflare Workers

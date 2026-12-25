@@ -101,6 +101,6 @@ GH_TOKEN="$GITHUB_TOKEN" gh pr view 123 --json state,title
 
 ## Related tools
 
-- [git](https://opencli.online/en/docs/git/): local version control
-- [lazygit](https://opencli.online/en/docs/lazygit/): terminal Git UI
-- [jq](https://opencli.online/en/docs/jq/): post-process `gh ... --json` output
+- [git](https://opencli.online/docs/git/): local version control
+- [lazygit](https://opencli.online/docs/lazygit/): terminal Git UI
+- [jq](https://opencli.online/docs/jq/): post-process `gh ... --json` output

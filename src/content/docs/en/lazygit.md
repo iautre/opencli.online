@@ -101,6 +101,6 @@ lazygit -p ~/app/coding/opencli.online
 
 ## Related tools
 
-- [git](https://opencli.online/en/docs/git/): underlying commands whenever a complex operation needs them
-- [gh](https://opencli.online/en/docs/gh/): PRs, issues, releases
+- [git](https://opencli.online/docs/git/): underlying commands whenever a complex operation needs them
+- [gh](https://opencli.online/docs/gh/): PRs, issues, releases
 - `gitui`, `tig`: alternative terminal Git UIs

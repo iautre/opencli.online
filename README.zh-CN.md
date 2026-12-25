@@ -2,8 +2,8 @@
 
 真实开源 CLI 工具目录与命令速查站，静态构建、中英双语。
 
-- **线上站点：** [https://opencli.online](https://opencli.online)
-- **English home：** [https://opencli.online/en/](https://opencli.online/en/)
+- **线上站点（英文默认）：** [https://opencli.online](https://opencli.online)
+- **中文站点：** [https://opencli.online/zh/](https://opencli.online/zh/)
 - **English README (primary):** [README.md](./README.md)
 
 > 本文件是中文版说明；英文版 `README.md` 为主文档，内容更新以英文版为准。
@@ -20,7 +20,7 @@ OpenCLI Online 收录 **24 个持续维护的真实开源命令行工具**，每
 - 常见报错与排查表
 - 相关工具链接，以及上一篇 / 下一篇导航
 
-站点完全静态预渲染，提供**中文**（站点根路径）与**英文**（`/en/`）两个版本。
+站点完全静态预渲染，提供**英文**（默认语言，站点根路径）与**中文**（`/zh/`）两个版本。
 
 ## 收录工具
 
@@ -37,12 +37,12 @@ OpenCLI Online 收录 **24 个持续维护的真实开源命令行工具**，每
 
 | 路由 | 说明 |
 | --- | --- |
-| `/` | 中文首页：按分类分组的 24 张工具卡片 + 常见问题 |
-| `/en/` | 英文首页 |
-| `/docs/<tool>/` | 中文工具文档（24 篇） |
-| `/en/docs/<tool>/` | 英文工具文档（24 篇） |
-| `/about/`、`/en/about/` | 站点定位、收录范围、内容来源、免责声明 |
-| `/privacy/`、`/en/privacy/` | 数据、Cookie、广告与统计说明 |
+| `/` | 英文首页：按分类分组的 24 张工具卡片 + 常见问题 |
+| `/zh/` | 中文首页 |
+| `/docs/<tool>/` | 英文工具文档（24 篇） |
+| `/zh/docs/<tool>/` | 中文工具文档（24 篇） |
+| `/about/`、`/zh/about/` | 站点定位、收录范围、内容来源、免责声明 |
+| `/privacy/`、`/zh/privacy/` | 数据、Cookie、广告与统计说明 |
 | `/404.html` | 自定义 404 页（`noindex`） |
 | `/sitemap-index.xml` | 带 `hreflang` 与 `lastmod` 的 XML 站点地图 |
 | `/robots.txt` | 爬虫规则，显式放行搜索引擎与 AI 爬虫 |
@@ -176,8 +176,9 @@ repo: https://github.com/jqlang/jq          # 官方仓库或文档地址
 
 ## 多语言说明
 
-- 默认语言 `zh-CN` 位于 `/`，英文位于 `/en/`（`prefixDefaultLocale: false`）。
-- 中英文工具 slug 一致（`/docs/jq/` ↔ `/en/docs/jq/`）。
+- 默认语言 `en` 位于 `/`，中文位于 `/zh/`（`prefixDefaultLocale: false`，通过 `{ path: 'zh', codes: ['zh-CN'] }` 映射）。
+- 中英文工具 slug 一致（`/docs/jq/` ↔ `/zh/docs/jq/`）。
+- 旧的 `/en/*` 地址通过 `public/_redirects` 301 跳转到根路径对应地址。
 - `BaseLayout` 根据 `i18nPath` 生成 canonical、hreflang、语言切换链接与 JSON-LD `inLanguage`。
 - 界面文案与 FAQ 位于 `src/i18n/ui.ts`，`UiCopy` 类型约束中英文必须同时补全。
 
@@ -185,7 +186,7 @@ repo: https://github.com/jqlang/jq          # 官方仓库或文档地址
 
 - Google AdSense（`ca-pub-6843752129959482`）与 Google Tag Manager（`GTM-KRC3FBX8`）统一在 `src/layouts/BaseLayout.astro` 注入。
 - `public/ads.txt` 用于 AdSense 发布商验证，需保持在域名根目录。
-- `/privacy` 与 `/en/privacy` 说明 Cookie、广告与统计；更换服务商时需同步更新。
+- `/privacy` 与 `/zh/privacy` 说明 Cookie、广告与统计；更换服务商时需同步更新。
 
 ## 部署
 

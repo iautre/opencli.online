@@ -121,6 +121,6 @@ npx wrangler types
 
 ## 相关工具
 
-- [cloudflared](https://opencli.online/docs/cloudflared/)：Cloudflare Tunnel
-- [pnpm](https://opencli.online/docs/pnpm/)：安装与管理 wrangler 依赖
+- [cloudflared](https://opencli.online/zh/docs/cloudflared/)：Cloudflare Tunnel
+- [pnpm](https://opencli.online/zh/docs/pnpm/)：安装与管理 wrangler 依赖
 - `npm create cloudflare@latest`：新建 Workers 项目脚手架

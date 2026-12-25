@@ -84,6 +84,6 @@ yq ea '[.] | length' multi.yaml
 
 ## 相关工具
 
-- [jq](https://opencli.online/docs/jq/)：JSON 处理
+- [jq](https://opencli.online/zh/docs/jq/)：JSON 处理
 - `dasel`：JSON / YAML / TOML / XML / CSV 统一查询
-- [ripgrep](https://opencli.online/docs/ripgrep/)：先定位文件再交给 yq 修改
+- [ripgrep](https://opencli.online/zh/docs/ripgrep/)：先定位文件再交给 yq 修改

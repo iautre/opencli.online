@@ -128,6 +128,6 @@ git clean -fd
 
 ## 相关工具
 
-- [gh](https://opencli.online/docs/gh/)：GitHub 命令行与 PR 流程
-- [lazygit](https://opencli.online/docs/lazygit/)：终端里的 Git 图形界面
+- [gh](https://opencli.online/zh/docs/gh/)：GitHub 命令行与 PR 流程
+- [lazygit](https://opencli.online/zh/docs/lazygit/)：终端里的 Git 图形界面
 - `git-delta`：更易读的 diff 分页器

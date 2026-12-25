@@ -91,6 +91,6 @@ fd -e zip -x unzip -d '{.}' '{}'
 
 ## 相关工具
 
-- [ripgrep](https://opencli.online/docs/ripgrep/)：按文件内容搜索
-- [fzf](https://opencli.online/docs/fzf/)：把 `fd` 结果交给交互式选择器
+- [ripgrep](https://opencli.online/zh/docs/ripgrep/)：按文件内容搜索
+- [fzf](https://opencli.online/zh/docs/fzf/)：把 `fd` 结果交给交互式选择器
 - `find`：POSIX 标准工具

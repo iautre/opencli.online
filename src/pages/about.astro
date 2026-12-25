@@ -2,83 +2,92 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
-const locale = Astro.currentLocale ?? 'zh-CN';
+const locale = Astro.currentLocale ?? 'en';
 ---
 
 <BaseLayout
-	title="关于本站 | OpenCLI Online"
-	description="OpenCLI Online 是什么、收录范围、内容来源、技术实现与联系方式。"
-	keywords="OpenCLI Online,关于,开源 CLI 工具目录,命令速查,opencli.online"
+	title="About | OpenCLI Online"
+	description="What OpenCLI Online is, what it covers, where the content comes from, how it is built, and how to get in touch."
+	keywords="OpenCLI Online,about,open source CLI directory,command reference,opencli.online"
 	ogType="website"
 	i18nPath="about"
-	breadcrumbCurrent="关于本站"
+	breadcrumbCurrent="About"
 >
 	<div class="relative mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
 		<nav class="relative text-sm text-slate-500">
 			<a href={getRelativeLocaleUrl(locale, '')} class="transition-colors hover:text-brand-bright"
-				>首页</a
+				>Home</a
 			>
 			<span class="mx-2 text-slate-600">/</span>
-			<span class="text-slate-400">关于本站</span>
+			<span class="text-slate-400">About</span>
 		</nav>
 		<h1 class="relative mt-4 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-			关于 OpenCLI Online
+			About OpenCLI Online
 		</h1>
 		<article class="doc-prose prose prose-invert prose-slate relative mt-8 max-w-none">
 			<p>
-				OpenCLI Online 是一个静态托管、开源透明的命令行工具参考资料站。和整篇搬运官方手册的做法不同，本站每个工具只做一页速查：它是什么、怎么安装、最常用的命令有哪些、几个能直接复制运行的示例，以及容易踩的坑。
+				OpenCLI Online is a statically hosted, open-source reference site for command-line tools.
+				Instead of mirroring full manuals, each tool gets one practical page: what it is, how to
+				install it, the commands you will actually use, runnable examples, and the pitfalls worth
+				knowing.
 			</p>
 
-			<h2>收录范围</h2>
-			<p>当前收录 24 个真实存在、仍在维护的开源 CLI 工具，按使用场景分为六类：</p>
+			<h2>What's covered</h2>
+			<p>24 real, actively maintained open-source CLI tools, grouped into six categories:</p>
 			<ul>
-				<li><strong>文本与数据</strong>：jq、yq、ripgrep、fd、bat、eza</li>
-				<li><strong>终端效率</strong>：fzf、tmux、zoxide、starship</li>
-				<li><strong>Git 与协作</strong>：gh、git、lazygit</li>
-				<li><strong>网络与传输</strong>：curl、httpie、rsync、cloudflared</li>
-				<li><strong>容器与云</strong>：docker、kubectl、wrangler</li>
-				<li><strong>运行时与包管理</strong>：pnpm、uv、mise、nvm</li>
+				<li><strong>Text &amp; Data</strong>: jq, yq, ripgrep, fd, bat, eza</li>
+				<li><strong>Terminal</strong>: fzf, tmux, zoxide, starship</li>
+				<li><strong>Git &amp; Collaboration</strong>: gh, git, lazygit</li>
+				<li><strong>Network &amp; Transfer</strong>: curl, httpie, rsync, cloudflared</li>
+				<li><strong>Containers &amp; Cloud</strong>: docker, kubectl, wrangler</li>
+				<li><strong>Runtimes &amp; Package Managers</strong>: pnpm, uv, mise, nvm</li>
 			</ul>
 
-			<h2>内容来源与准确性</h2>
+			<h2>Sources and accuracy</h2>
 			<p>
-				每篇文档都基于对应工具的官方文档、官方仓库 README 与 <code>--help</code> 输出整理，页头提供指向官方仓库/文档的链接。命令与参数会随版本变化，实际行为以你安装的发行版为准；如果发现命令过时或示例有误，欢迎在
-				<a
+				Every page is compiled from the tool's official documentation, repository README, and
+				<code>--help</code> output, with a link to the official repository at the top. Commands and
+				flags change between releases; behavior follows the version you install. If something is
+				outdated or wrong, please open an issue on <a
 					href="https://github.com/iautre/opencli.online/issues"
 					target="_blank"
 					rel="noopener noreferrer">GitHub Issues</a
-				>指出。
+				>.
 			</p>
 
-			<h2>技术与托管</h2>
+			<h2>Tech and hosting</h2>
 			<p>
-				站点使用 Astro 与 Tailwind CSS 构建，所有页面在构建时静态预渲染为 HTML，通过 Cloudflare Workers 分发。英文版位于 <code>/en/</code>，与中文页面一一对应并互相标注 hreflang。源码托管于
-				<a
+				The site is built with Astro and Tailwind CSS, statically prerendered to HTML and served
+				through Cloudflare Workers. English is the default at the site root, and the Chinese
+				version lives under <code>/zh/</code>, with hreflang annotations. Source code: <a
 					href="https://github.com/iautre/opencli.online"
 					target="_blank"
 					rel="noopener noreferrer">github.com/iautre/opencli.online</a
-				>。
+				>.
 			</p>
 
-			<h2>广告与统计</h2>
+			<h2>Ads and analytics</h2>
 			<p>
-				本站通过 Google AdSense 展示广告以覆盖域名与托管成本，并使用 Google Tag Manager 统计页面访问量。本站自身不设账户、评论或表单，详细说明见<a
-					href={getRelativeLocaleUrl(locale, 'privacy')}>隐私政策</a
-				>。
+				Google AdSense ads cover domain and hosting costs, and Google Tag Manager measures page
+				views. The site itself has no accounts, comments, or forms. See the <a
+					href={getRelativeLocaleUrl(locale, 'privacy')}>Privacy Policy</a
+				> for details.
 			</p>
 
-			<h2>免责声明</h2>
+			<h2>Disclaimer</h2>
 			<p>
-				本站与所收录工具的作者及维护者没有隶属关系，也不代表其官方。所有工具名称与商标归各自所有者。文档仅供查阅参考。
+				OpenCLI Online is not affiliated with or endorsed by the authors or maintainers of the tools
+				listed. All names and trademarks belong to their respective owners. Documentation is
+				provided for reference only.
 			</p>
 
-			<h2>联系</h2>
+			<h2>Contact</h2>
 			<p>
-				纠错、建议或合作：<a
+				Corrections, suggestions, or partnership: <a
 					href="https://github.com/iautre/opencli.online/issues"
 					target="_blank"
-					rel="noopener noreferrer">提交 GitHub Issue</a
-				>。
+					rel="noopener noreferrer">open an issue on GitHub</a
+				>.
 			</p>
 		</article>
 	</div>

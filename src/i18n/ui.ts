@@ -147,7 +147,7 @@ const zh: UiCopy = {
 		},
 		{
 			q: '有英文版吗？',
-			a: '有。每个中文页面都有对应的英文版本，位于 /en/ 路径下；页面右上角可以切换语言，两种语言页面通过 hreflang 互相标注。',
+			a: '有。英文是默认语言，位于站点根路径；每个中文页面都有对应的英文版本，中文页面位于 /zh/ 路径下。页面右上角可以切换语言，两种语言页面通过 hreflang 互相标注。',
 		},
 		{
 			q: '如何推荐新的工具或反馈错误？',
@@ -249,7 +249,7 @@ const en: UiCopy = {
 		},
 		{
 			q: 'Is there a Chinese version?',
-			a: 'Yes. Every English page has a Chinese counterpart at the site root; use the language switch in the top-right corner. Both language versions cross-reference each other with hreflang tags.',
+			a: 'Yes. English is the default at the site root, and every English page has a Chinese counterpart under /zh/. Use the language switch in the top-right corner; both versions cross-reference each other with hreflang tags.',
 		},
 		{
 			q: 'How do I suggest a new tool or report an error?',

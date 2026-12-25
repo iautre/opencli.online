@@ -113,5 +113,5 @@ pnpm store prune
 ## Related tools
 
 - `npm` / `yarn` / `bun`: other JavaScript package managers
-- [uv](https://opencli.online/en/docs/uv/): the fast equivalent for Python
-- [mise](https://opencli.online/en/docs/mise/): manage Node and pnpm versions together
+- [uv](https://opencli.online/docs/uv/): the fast equivalent for Python
+- [mise](https://opencli.online/docs/mise/): manage Node and pnpm versions together

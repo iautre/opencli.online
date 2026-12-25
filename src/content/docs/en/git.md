@@ -128,6 +128,6 @@ git clean -fd
 
 ## Related tools
 
-- [gh](https://opencli.online/en/docs/gh/): GitHub CLI and PR workflow
-- [lazygit](https://opencli.online/en/docs/lazygit/): terminal Git UI
+- [gh](https://opencli.online/docs/gh/): GitHub CLI and PR workflow
+- [lazygit](https://opencli.online/docs/lazygit/): terminal Git UI
 - `git-delta`: nicer diff pager

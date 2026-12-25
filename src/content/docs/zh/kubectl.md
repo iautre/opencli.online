@@ -110,4 +110,4 @@ kubectl delete jobs -n prod --field-selector=status.successful=1
 - `helm`：Kubernetes 包管理
 - `k9s`：终端 Kubernetes 管理界面
 - `kind` / `minikube`：本地创建测试集群
-- [docker](https://opencli.online/docs/docker/)：本地构建镜像
+- [docker](https://opencli.online/zh/docs/docker/)：本地构建镜像

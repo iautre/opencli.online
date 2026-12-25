@@ -94,6 +94,6 @@ jq -r 'select(.duration_ms > 1000) | "\(.path) \(.duration_ms)ms"' access.ndjson
 
 ## 相关工具
 
-- [yq](https://opencli.online/docs/yq/)：YAML / JSON / XML 多格式处理
+- [yq](https://opencli.online/zh/docs/yq/)：YAML / JSON / XML 多格式处理
 - `gron`：把 JSON 拍平成可按行 grep 的赋值语句
 - `jb`、`fx`：交互式 JSON 查看与转换

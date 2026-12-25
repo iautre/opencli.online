@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { t, categoryOrder, type CategoryKey } from '../i18n/ui';
 
-const locale = Astro.currentLocale ?? 'zh-CN';
+const locale = Astro.currentLocale ?? 'en';
 const labels = t(locale);
 const docPrefix = locale === 'en' ? 'en/' : 'zh/';
 const docs = (await getCollection('docs'))

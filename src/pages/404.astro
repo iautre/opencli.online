@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
-const locale = Astro.currentLocale ?? 'zh-CN';
+const locale = Astro.currentLocale ?? 'en';
 const homeHref = getRelativeLocaleUrl(locale, '');
 const toolsHref = `${homeHref}#platforms`;
 const otherHref = getRelativeLocaleUrl(locale === 'en' ? 'zh-CN' : 'en', '');

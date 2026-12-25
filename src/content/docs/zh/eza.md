@@ -82,4 +82,4 @@ eza -lah --git -r --sort=modified | head -20
 
 - `lsd`：另一款 ls 替代品
 - `tree`：经典目录树
-- [bat](https://opencli.online/docs/bat/)：查看文件内容
+- [bat](https://opencli.online/zh/docs/bat/)：查看文件内容

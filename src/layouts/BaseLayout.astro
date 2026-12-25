@@ -28,7 +28,7 @@ interface Props {
 	software?: { name: string; repo?: string };
 }
 
-const locale = (Astro.currentLocale ?? 'zh-CN') as AppLocale;
+const locale = (Astro.currentLocale ?? 'en') as AppLocale;
 const labels = t(locale);
 
 const {

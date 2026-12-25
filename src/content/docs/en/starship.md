@@ -118,4 +118,4 @@ starship preset plain-text-symbols -o ~/.config/starship.toml
 
 - `powerlevel10k`: zsh-specific fast prompt theme
 - `oh-my-posh`: another cross-shell prompt engine
-- [fzf](https://opencli.online/en/docs/fzf/): terminal interaction booster
+- [fzf](https://opencli.online/docs/fzf/): terminal interaction booster

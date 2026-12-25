@@ -85,6 +85,6 @@ cd "$(fd -t d -d 3 | fzf)"
 
 ## Related tools
 
-- [fd](https://opencli.online/en/docs/fd/): faster candidate source
-- [bat](https://opencli.online/en/docs/bat/): preview file contents
-- [zoxide](https://opencli.online/en/docs/zoxide/): `zi` interactive directory jumping
+- [fd](https://opencli.online/docs/fd/): faster candidate source
+- [bat](https://opencli.online/docs/bat/): preview file contents
+- [zoxide](https://opencli.online/docs/zoxide/): `zi` interactive directory jumping
