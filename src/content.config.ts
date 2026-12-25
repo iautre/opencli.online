@@ -8,7 +8,7 @@ const docs = defineCollection({
 		title: z.string(),
 		description: z.string(),
 		/** 工具分类 key，对应 src/i18n/ui.ts 的 categories */
-		category: z.enum(['text', 'terminal', 'git', 'network', 'cloud', 'runtime']),
+		category: z.enum(['text', 'terminal', 'git', 'network', 'cloud', 'runtime', 'collab']),
 		/** 官方仓库或官网地址 */
 		repo: z.string().url().optional(),
 		order: z.number().default(99),
