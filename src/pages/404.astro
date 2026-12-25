@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const locale = Astro.currentLocale ?? 'zh-CN';
+const homeHref = getRelativeLocaleUrl(locale, '');
+const toolsHref = `${homeHref}#platforms`;
+const otherHref = getRelativeLocaleUrl(locale === 'en' ? 'zh-CN' : 'en', '');
+---
+
+<BaseLayout
+	title={locale === 'en' ? 'Page not found | OpenCLI Online' : '页面未找到 | OpenCLI Online'}
+	description={locale === 'en'
+		? 'The page you requested does not exist or has moved. Browse the tool directory instead.'
+		: '你访问的页面不存在或已移动，可从工具目录重新进入。'}
+	noindex={true}
+	i18nPath=""
+>
+	<section class="relative mx-auto flex max-w-3xl flex-col items-start px-4 py-24 sm:px-6 sm:py-32">
+		<p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-bright/90">404</p>
+		<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+			{locale === 'en' ? '404 — Page not found' : '404 — 页面未找到'}
+		</h1>
+		<p class="mt-4 max-w-xl text-lg leading-relaxed text-slate-400">
+			{locale === 'en'
+				? 'There is no content at this address. Head back home or browse all 24 open-source CLI tools.'
+				: '这个地址没有对应内容，可能链接有误或页面已调整。可以回到首页，或直接浏览 24 个开源 CLI 工具。'}
+		</p>
+		<div class="mt-8 flex flex-wrap gap-3">
+			<a
+				href={homeHref}
+				class="inline-flex items-center rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-bright"
+			>
+				{locale === 'en' ? 'Back to home' : '返回首页'}
+			</a>
+			<a
+				href={toolsHref}
+				class="inline-flex items-center rounded-xl border border-white/[0.12] bg-white/[0.03] px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-brand/40 hover:text-brand-bright"
+			>
+				{locale === 'en' ? 'Browse all tools' : '浏览全部工具'}
+			</a>
+			<a
+				href={otherHref}
+				class="inline-flex items-center rounded-xl px-4 py-3 text-sm font-medium text-slate-400 transition hover:text-brand-bright"
+			>
+				{locale === 'en' ? '中文' : 'English'}
+			</a>
+		</div>
+	</section>
+</BaseLayout>

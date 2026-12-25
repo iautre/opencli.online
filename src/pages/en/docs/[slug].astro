@@ -3,38 +3,51 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CopyCodeButtons from '../../../components/CopyCodeButtons.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { t } from '../../../i18n/ui';
+import { t, categoryOrder } from '../../../i18n/ui';
+import { SITE_UPDATED } from '../../../data/site';
 
 const locale = Astro.currentLocale ?? 'en';
 const labels = t(locale);
+const docPrefix = 'en/';
+const homeHref = getRelativeLocaleUrl(locale, '');
+const toolsHref = `${homeHref}#platforms`;
 
 export async function getStaticPaths() {
-	const docPrefix = 'en/';
-	const docs = await getCollection('docs');
-	return docs
-		.filter((e) => e.id.startsWith(docPrefix))
-		.map((entry) => ({
-			params: { slug: entry.id.replace(docPrefix, '') },
-			props: { entry },
-		}));
+	const docs = (await getCollection('docs'))
+		.filter((e) => e.id.startsWith('en/'))
+		.sort((a, b) => {
+			const ca = categoryOrder.indexOf(a.data.category);
+			const cb = categoryOrder.indexOf(b.data.category);
+			return ca - cb || a.data.order - b.data.order;
+		});
+	return docs.map((entry, i) => ({
+		params: { slug: entry.id.replace('en/', '') },
+		props: { entry, prev: docs[i - 1] ?? null, next: docs[i + 1] ?? null },
+	}));
 }
 
 interface Props {
 	entry: CollectionEntry<'docs'>;
+	prev: CollectionEntry<'docs'> | null;
+	next: CollectionEntry<'docs'> | null;
 }
 
-const { entry } = Astro.props;
+const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
-const slug = entry.id.replace('en/', '');
+const slugOf = (e: CollectionEntry<'docs'>) => e.id.replace(docPrefix, '');
+const metaDescription = `${entry.data.description} ${labels.docMetaSuffix}`;
 ---
 
 <BaseLayout
 	title={`${entry.data.title} — ${labels.docTitleSuffix} | OpenCLI Online`}
-	description={entry.data.description}
+	description={metaDescription}
 	keywords={`${entry.data.title},CLI,command line,${labels.categories[entry.data.category]},${entry.data.title} commands,cheat sheet,OpenCLI Online,opencli.online`}
 	ogType="article"
 	breadcrumbCurrent={entry.data.title}
-	i18nPath={`docs/${slug}`}
+	i18nPath={`docs/${slugOf(entry)}`}
+	dateModified={SITE_UPDATED}
+	section={labels.categories[entry.data.category]}
+	software={{ name: entry.data.title, repo: entry.data.repo }}
 >
 	<div class="relative mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
 		<div
@@ -42,12 +55,19 @@ const slug = entry.id.replace('en/', '');
 			aria-hidden="true"
 		>
 		</div>
-		<nav class="relative text-sm text-slate-500">
-			<a href={getRelativeLocaleUrl(locale, '')} class="transition-colors hover:text-brand-bright"
+		<nav
+			class="relative flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500"
+			aria-label={labels.breadcrumbAria}
+		>
+			<a href={homeHref} class="transition-colors hover:text-brand-bright"
 				>{labels.breadcrumbHome}</a
 			>
-			<span class="mx-2 text-slate-600">/</span>
-			<span class="text-slate-400">{labels.breadcrumbDocs}</span>
+			<span class="text-slate-600" aria-hidden="true">/</span>
+			<a href={toolsHref} class="transition-colors hover:text-brand-bright"
+				>{labels.breadcrumbDocs}</a
+			>
+			<span class="text-slate-600" aria-hidden="true">/</span>
+			<span class="text-slate-400" aria-current="page">{entry.data.title}</span>
 		</nav>
 		<p
 			class="relative mt-6 text-xs font-bold uppercase tracking-[0.15em] text-brand/90"
@@ -76,12 +96,63 @@ const slug = entry.id.replace('en/', '');
 				</p>
 			)
 		}
+		<p class="relative mt-2 text-xs text-slate-600">
+			{labels.lastUpdatedLabel} <time datetime={SITE_UPDATED}>{SITE_UPDATED}</time>
+		</p>
 
 		<article
 			class="doc-prose prose prose-invert prose-slate relative mt-12 max-w-none prose-headings:scroll-mt-24 prose-li:marker:text-slate-600"
 		>
 			<Content />
 		</article>
+
+		<nav
+			class="relative mt-14 grid gap-4 border-t border-white/[0.08] pt-8 sm:grid-cols-2"
+			aria-label={labels.toolNavAria}
+		>
+			{
+				prev ? (
+					<a
+						href={getRelativeLocaleUrl(locale, `docs/${slugOf(prev)}`)}
+						class="glass-card group flex flex-col gap-1.5 p-5"
+						rel="prev"
+					>
+						<span class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+							{labels.prevTool}
+						</span>
+						<span class="text-base font-semibold text-slate-100 transition-colors group-hover:text-brand-bright">
+							{prev.data.title}
+						</span>
+						<span class="text-sm leading-relaxed text-slate-500">
+							{prev.data.description}
+						</span>
+					</a>
+				) : (
+					<span aria-hidden="true"></span>
+				)
+			}
+			{
+				next ? (
+					<a
+						href={getRelativeLocaleUrl(locale, `docs/${slugOf(next)}`)}
+						class="glass-card group flex flex-col gap-1.5 p-5 sm:items-end sm:text-right"
+						rel="next"
+					>
+						<span class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+							{labels.nextTool}
+						</span>
+						<span class="text-base font-semibold text-slate-100 transition-colors group-hover:text-brand-bright">
+							{next.data.title}
+						</span>
+						<span class="text-sm leading-relaxed text-slate-500">
+							{next.data.description}
+						</span>
+					</a>
+				) : (
+					<span aria-hidden="true"></span>
+				)
+			}
+		</nav>
 	</div>
 	<CopyCodeButtons copyLabel={labels.copyBtn} copiedLabel={labels.copiedBtn} />
 </BaseLayout>

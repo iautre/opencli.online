@@ -2,6 +2,9 @@ export type AppLocale = 'zh-CN' | 'en';
 
 export type CategoryKey = 'text' | 'terminal' | 'git' | 'network' | 'cloud' | 'runtime';
 
+/** 首页与文档上下篇共用的分类顺序 */
+export const categoryOrder: CategoryKey[] = ['text', 'terminal', 'git', 'network', 'cloud', 'runtime'];
+
 export type UiCopy = {
 	lang: string;
 	htmlLang: string;
@@ -45,6 +48,23 @@ export type UiCopy = {
 	breadcrumbDocs: string;
 	copyBtn: string;
 	copiedBtn: string;
+	ogImageAlt: string;
+	breadcrumbAria: string;
+	docMetaSuffix: string;
+	lastUpdatedLabel: string;
+	prevTool: string;
+	nextTool: string;
+	toolNavAria: string;
+	faqKicker: string;
+	faqTitle: string;
+	faqLead: string;
+	faq: { q: string; a: string }[];
+	notFoundTitle: string;
+	notFoundDesc: string;
+	notFoundHeading: string;
+	notFoundLead: string;
+	backHome: string;
+	backTools: string;
 	categories: Record<CategoryKey, string>;
 };
 
@@ -98,6 +118,48 @@ const zh: UiCopy = {
 	breadcrumbDocs: '工具目录',
 	copyBtn: '复制',
 	copiedBtn: '已复制',
+	ogImageAlt: 'OpenCLI Online — 24 个真实开源 CLI 工具与命令速查',
+	breadcrumbAria: '面包屑导航',
+	docMetaSuffix: '含安装命令、常用命令速查表、实用示例与常见报错。',
+	lastUpdatedLabel: '内容更新于',
+	prevTool: '上一个工具',
+	nextTool: '下一个工具',
+	toolNavAria: '工具导航',
+	faqKicker: '常见问题 //',
+	faqTitle: '关于本站的常见问题',
+	faqLead: '关于内容来源、准确性、费用与语言版本的简短回答。',
+	faq: [
+		{
+			q: 'OpenCLI Online 是什么？',
+			a: 'OpenCLI Online 是一个面向开发者的开源 CLI 工具目录与命令速查站，收录 24 个日常高频的命令行工具。每个工具独立一页，包含安装方式、常用命令速查表、可直接复制运行的示例和常见报错排查。',
+		},
+		{
+			q: '这些命令可以直接复制运行吗？',
+			a: '可以。文档中的命令都放在代码块内，页面提供一键复制按钮。命令以 macOS、Linux 与 Windows 的通用写法为主，执行前请确认本机已安装对应工具，部分命令需要按实际路径或参数调整。',
+		},
+		{
+			q: '内容准确吗？多久更新一次？',
+			a: '内容基于各工具的官方文档、官方仓库与命令行帮助整理，页头均提供官方仓库或文档链接。工具发布重要版本后会复查命令与参数；实际行为以你安装的发行版为准，发现错误欢迎通过 GitHub Issues 反馈。',
+		},
+		{
+			q: '站点免费吗？如何维持运营？',
+			a: '全部内容免费查阅，无需注册或登录。站点通过 Google AdSense 展示广告以覆盖域名与托管成本，并使用 Google Tag Manager 统计访问量，不收集账户信息，详见隐私政策页面。',
+		},
+		{
+			q: '有英文版吗？',
+			a: '有。每个中文页面都有对应的英文版本，位于 /en/ 路径下；页面右上角可以切换语言，两种语言页面通过 hreflang 互相标注。',
+		},
+		{
+			q: '如何推荐新的工具或反馈错误？',
+			a: '在 GitHub 仓库 github.com/iautre/opencli.online 提交 Issue 或 Pull Request。新增工具需要按现有模板补充中文与英文两篇 Markdown 文档，写明官方链接、安装方式、常用命令、示例与常见报错。',
+		},
+	],
+	notFoundTitle: '页面未找到 | OpenCLI Online',
+	notFoundDesc: '你访问的页面不存在或已移动，可从工具目录重新进入。',
+	notFoundHeading: '404 — 页面未找到',
+	notFoundLead: '这个地址没有对应内容，可能链接有误或页面已调整。可以回到首页，或直接浏览 24 个开源 CLI 工具。',
+	backHome: '返回首页',
+	backTools: '浏览全部工具',
 	categories: {
 		text: '文本与数据',
 		terminal: '终端效率',
@@ -158,6 +220,48 @@ const en: UiCopy = {
 	breadcrumbDocs: 'Tools',
 	copyBtn: 'Copy',
 	copiedBtn: 'Copied',
+	ogImageAlt: 'OpenCLI Online — 24 real open-source CLI tools and command references',
+	breadcrumbAria: 'Breadcrumb',
+	docMetaSuffix: 'Includes install commands, a command cheat sheet, practical examples, and common errors.',
+	lastUpdatedLabel: 'Content updated',
+	prevTool: 'Previous tool',
+	nextTool: 'Next tool',
+	toolNavAria: 'Tool navigation',
+	faqKicker: 'FAQ //',
+	faqTitle: 'Frequently asked questions',
+	faqLead: 'Short answers about sources, accuracy, cost, and language versions.',
+	faq: [
+		{
+			q: 'What is OpenCLI Online?',
+			a: 'OpenCLI Online is a developer-focused directory of open-source CLI tools and quick command references. It covers 24 everyday command-line tools, one page each, with install steps, a command cheat sheet, copyable examples, and common error fixes.',
+		},
+		{
+			q: 'Can I copy and run the commands directly?',
+			a: 'Yes. Commands live in code blocks with a one-click copy button. Most snippets use portable macOS, Linux, and Windows syntax; make sure the tool is installed first, and adjust paths or arguments where needed.',
+		},
+		{
+			q: 'How accurate is the content?',
+			a: 'Each page is compiled from the tool’s official documentation, repository, and --help output, with a link to the official source near the top. We revisit pages after major releases; behavior always follows the version you have installed. Corrections are welcome via GitHub Issues.',
+		},
+		{
+			q: 'Is the site free? How is it funded?',
+			a: 'All content is free to read with no sign-up or login. The site shows Google AdSense ads to cover domain and hosting costs and uses Google Tag Manager for traffic analytics. No account data is collected; see the Privacy Policy for details.',
+		},
+		{
+			q: 'Is there a Chinese version?',
+			a: 'Yes. Every English page has a Chinese counterpart at the site root; use the language switch in the top-right corner. Both language versions cross-reference each other with hreflang tags.',
+		},
+		{
+			q: 'How do I suggest a new tool or report an error?',
+			a: 'Open an issue or pull request at github.com/iautre/opencli.online. New tools need matching Chinese and English Markdown pages following the existing template: official links, install commands, common commands, examples, and common errors.',
+		},
+	],
+	notFoundTitle: 'Page not found | OpenCLI Online',
+	notFoundDesc: 'The page you requested does not exist or has moved. Browse the tool directory instead.',
+	notFoundHeading: '404 — Page not found',
+	notFoundLead: 'There is no content at this address. Head back home or browse all 24 open-source CLI tools.',
+	backHome: 'Back to home',
+	backTools: 'Browse all tools',
 	categories: {
 		text: 'Text & Data',
 		terminal: 'Terminal',
