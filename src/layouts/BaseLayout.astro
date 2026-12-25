@@ -17,7 +17,7 @@ interface Props {
 	ogType?: 'website' | 'article';
 	noindex?: boolean;
 	breadcrumbCurrent?: string;
-	/** 用于 hreflang / 语言切换，如 docs/enterprise；首页不传或传空字符串 */
+	/** 用于 hreflang / 语言切换，如 docs/jq；首页不传或传空字符串 */
 	i18nPath?: string;
 }
 
@@ -46,6 +46,8 @@ const year = new Date().getFullYear();
 
 const homeHref = getRelativeLocaleUrl(locale, '');
 const platformsHref = `${homeHref}#platforms`;
+const aboutHref = getRelativeLocaleUrl(locale, 'about');
+const privacyHref = getRelativeLocaleUrl(locale, 'privacy');
 
 const localeCodes = toCodes(i18n?.locales ?? ['zh-CN', 'en']);
 const alternateAbs = getAbsoluteLocaleUrlList(i18nPath);
@@ -218,6 +220,11 @@ const switchHref = getRelativeLocaleUrl(otherLocale, i18nPath);
 						class="rounded-lg px-3 py-2 font-medium transition-colors hover:bg-white/[0.06] hover:text-brand-bright"
 						>{labels.navDocs}</a
 					>
+					<a
+						href={aboutHref}
+						class="rounded-lg px-3 py-2 font-medium transition-colors hover:bg-white/[0.06] hover:text-brand-bright"
+						>{labels.navAbout}</a
+					>
 					<span class="mx-1 hidden h-4 w-px bg-white/10 sm:inline-block" aria-hidden="true"
 					></span>
 					<a
@@ -258,6 +265,20 @@ const switchHref = getRelativeLocaleUrl(otherLocale, i18nPath);
 									href={platformsHref}
 									class="text-slate-400 transition-colors hover:text-brand-bright"
 									>{labels.footerPlatforms}</a
+								>
+							</li>
+							<li>
+								<a
+									href={aboutHref}
+									class="text-slate-400 transition-colors hover:text-brand-bright"
+									>{labels.footerAbout}</a
+								>
+							</li>
+							<li>
+								<a
+									href={privacyHref}
+									class="text-slate-400 transition-colors hover:text-brand-bright"
+									>{labels.footerPrivacy}</a
 								>
 							</li>
 						</ul>

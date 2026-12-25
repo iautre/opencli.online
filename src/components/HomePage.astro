@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { t } from '../i18n/ui';
+import { t, type CategoryKey } from '../i18n/ui';
 
 const locale = Astro.currentLocale ?? 'zh-CN';
 const labels = t(locale);
@@ -11,26 +11,19 @@ const docs = (await getCollection('docs'))
 	.filter((d) => d.id.startsWith(docPrefix))
 	.sort((a, b) => a.data.order - b.data.order);
 
-const cardInitial: Record<string, string> = {
-	enterprise: 'E',
-	feishu: 'F',
-	dingtalk: 'D',
-	wework: 'W',
-	slack: 'S',
-};
-
-const homeTitle = locale === 'en' ? 'OpenCLI Online' : labels.defaultTitle;
-const homeDesc =
-	locale === 'en'
-		? 'OpenCLI Online: install, configure, and full command reference for Enterprise, Feishu, DingTalk, WeCom (wecom-cli), Slack, and more—with official links.'
-		: 'OpenCLI Online：企业、飞书、钉钉、企业微信（wecom-cli）、Slack 等平台 CLI 的安装、配置、全量命令说明与官方参考链接。';
-const homeKeywords =
-	locale === 'en'
-		? 'OpenCLI Online,CLI,command line,wecom-cli,WeCom,Feishu,DingTalk,Slack,enterprise IT,developer docs,opencli.online'
-		: 'OpenCLI Online,CLI,命令行工具,wecom-cli,企业微信,飞书,钉钉,Slack,企业IT,开发者文档,opencli.online';
+const categoryOrder: CategoryKey[] = ['text', 'terminal', 'git', 'network', 'cloud', 'runtime'];
+const grouped = new Map<CategoryKey, typeof docs>();
+for (const key of categoryOrder) grouped.set(key, []);
+for (const d of docs) grouped.get(d.data.category)?.push(d);
 ---
 
-<BaseLayout title={homeTitle} description={homeDesc} keywords={homeKeywords} ogType="website" i18nPath="">
+<BaseLayout
+	title={labels.homeTitle}
+	description={labels.homeDescription}
+	keywords={labels.homeKeywords}
+	ogType="website"
+	i18nPath=""
+>
 	<section class="relative overflow-hidden border-b border-white/[0.06]">
 		<div class="bg-app-grid pointer-events-none absolute inset-0 opacity-90" aria-hidden="true"></div>
 		<div
@@ -76,10 +69,10 @@ const homeKeywords =
 					{labels.ctaBrowse}
 				</a>
 				<a
-					href={getRelativeLocaleUrl(locale, 'docs/enterprise')}
+					href={getRelativeLocaleUrl(locale, 'docs/jq')}
 					class="inline-flex items-center rounded-xl border border-white/[0.12] bg-white/[0.03] px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur-sm transition hover:border-brand/40 hover:text-brand-bright"
 				>
-					{labels.ctaStartEnterprise}
+					{labels.ctaStart}
 				</a>
 			</div>
 		</div>
@@ -88,59 +81,71 @@ const homeKeywords =
 	<section id="platforms" class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
 		<div class="max-w-2xl">
 			<p class="text-sm font-semibold text-brand/90">{labels.sectionIndex}</p>
-			<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-100">{labels.sectionPlatforms}</h2>
+			<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-100">{labels.sectionTools}</h2>
 			<p class="mt-3 text-base leading-relaxed text-slate-500">
-				{labels.sectionPlatformsLead}
+				{labels.sectionToolsLead}
 			</p>
 		</div>
-		<ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-			{
-				docs.map((d) => {
-					const slug = d.id.replace(docPrefix, '');
-					return (
-						<li>
-							<a
-								href={getRelativeLocaleUrl(locale, `docs/${slug}`)}
-								class="group glass-card flex h-full flex-col p-6 sm:p-7"
-							>
-								<div class="flex gap-4">
-									<span class="glass-card-icon">
-										{cardInitial[slug] ?? slug.slice(0, 1).toUpperCase()}
-									</span>
-									<div class="min-w-0 flex-1">
-										<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-											{d.data.platform}
-										</span>
-										<span class="mt-1.5 block text-lg font-semibold leading-snug text-slate-100 transition-colors group-hover:text-brand-bright">
-											{d.data.title}
-										</span>
-									</div>
-								</div>
-								<span class="mt-4 flex-1 text-sm leading-relaxed text-slate-500">
-									{d.data.description}
-								</span>
-								<span class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-brand transition group-hover:text-brand-bright">
-									{labels.readDoc}
-									<svg
-										class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-										viewBox="0 0 24 24"
-										fill="none"
-										aria-hidden="true"
-									>
-										<path
-											d="M5 12h14M13 6l6 6-6 6"
-											stroke="currentColor"
-											stroke-width="2"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-										/>
-									</svg>
-								</span>
-							</a>
-						</li>
-					);
-				})
-			}
-		</ul>
+		{
+			categoryOrder.map((key) => {
+				const items = grouped.get(key) ?? [];
+				if (!items.length) return null;
+				return (
+					<div class="mt-12">
+						<h3 class="flex flex-wrap items-baseline gap-3 text-sm font-bold uppercase tracking-[0.15em] text-brand/90">
+							{labels.categories[key]}
+							<span class="text-xs font-medium normal-case tracking-normal text-slate-500">
+								{items.length} {labels.toolCount}
+							</span>
+						</h3>
+						<ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+							{items.map((d) => {
+								const slug = d.id.replace(docPrefix, '');
+								return (
+									<li>
+										<a
+											href={getRelativeLocaleUrl(locale, `docs/${slug}`)}
+											class="group glass-card flex h-full flex-col p-6 sm:p-7"
+										>
+											<div class="flex gap-4">
+												<span class="glass-card-icon">{slug.slice(0, 2).toUpperCase()}</span>
+												<div class="min-w-0 flex-1">
+													<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+														{labels.categories[d.data.category]}
+													</span>
+													<span class="mt-1.5 block text-lg font-semibold leading-snug text-slate-100 transition-colors group-hover:text-brand-bright">
+														{d.data.title}
+													</span>
+												</div>
+											</div>
+											<span class="mt-4 flex-1 text-sm leading-relaxed text-slate-500">
+												{d.data.description}
+											</span>
+											<span class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-brand transition group-hover:text-brand-bright">
+												{labels.readDoc}
+												<svg
+													class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+													viewBox="0 0 24 24"
+													fill="none"
+													aria-hidden="true"
+												>
+													<path
+														d="M5 12h14M13 6l6 6-6 6"
+														stroke="currentColor"
+														stroke-width="2"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+													/>
+												</svg>
+											</span>
+										</a>
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+				);
+			})
+		}
 	</section>
 </BaseLayout>

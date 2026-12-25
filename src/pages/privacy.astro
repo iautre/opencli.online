@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const locale = Astro.currentLocale ?? 'zh-CN';
+---
+
+<BaseLayout
+	title="隐私政策 | OpenCLI Online"
+	description="OpenCLI Online 的隐私政策：访问日志、Cookie、Google AdSense 广告与 Google Tag Manager 统计说明。"
+	keywords="OpenCLI Online,隐私政策,Privacy Policy,Cookie,Google AdSense,Google Tag Manager,opencli.online"
+	ogType="website"
+	i18nPath="privacy"
+	breadcrumbCurrent="隐私政策"
+>
+	<div class="relative mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+		<nav class="relative text-sm text-slate-500">
+			<a href={getRelativeLocaleUrl(locale, '')} class="transition-colors hover:text-brand-bright"
+				>首页</a
+			>
+			<span class="mx-2 text-slate-600">/</span>
+			<span class="text-slate-400">隐私政策</span>
+		</nav>
+		<h1 class="relative mt-4 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+			隐私政策
+		</h1>
+		<article class="doc-prose prose prose-invert prose-slate relative mt-8 max-w-none">
+			<p><strong>最后更新：</strong>2026 年 12 月 25 日</p>
+			<p>
+				本页面说明 OpenCLI Online（<a href="https://opencli.online/">opencli.online</a>）在您访问时如何处理数据。本站是静态文档站，没有注册、登录、评论、支付或联系表单功能。
+			</p>
+
+			<h2>我们直接收集什么</h2>
+			<p>本站不主动收集、存储或出售可识别您个人身份的信息，也不设置账户体系。</p>
+
+			<h2>托管与访问日志</h2>
+			<p>
+				本站托管在 Cloudflare Workers。Cloudflare 作为基础设施服务商，会按其隐私政策记录常规访问日志（如 IP 地址、浏览器类型、访问时间、请求的页面与来源），用于安全防护、滥用检测和性能统计。这些日志由 Cloudflare 管理，本站不单独留存。
+			</p>
+
+			<h2>Cookie 与第三方广告</h2>
+			<p>本站页面自身不写入跟踪 Cookie；以下第三方服务可能会在您的浏览器中设置 Cookie 或类似标识：</p>
+			<ul>
+				<li>
+					<strong>Google AdSense</strong>：本站使用 Google AdSense 展示广告。Google
+					作为第三方供应商，会使用 Cookie
+					根据您此前访问本站或其他网站的情况投放广告（包括个性化广告）；DoubleClick Cookie
+					等广告 Cookie 用于衡量广告效果与防止欺诈。<a
+						href="https://www.google.com/settings/ads"
+						target="_blank"
+						rel="noopener noreferrer">Google 广告设置</a
+					>可管理个性化广告；也可访问 <a
+						href="https://www.aboutads.info/choices/"
+						target="_blank"
+						rel="noopener noreferrer">aboutads.info</a
+					>了解并退出参与其计划的广告商。欧洲经济区、英国及瑞士用户可依据当地要求通过 Google
+					的同意管理机制选择是否接受个性化广告与 Cookie。
+				</li>
+				<li>
+					<strong>Google Tag Manager</strong>：本站通过 Google Tag Manager（容器 ID：<code
+						>GTM-KRC3FBX8</code
+					>）统一加载统计与广告标签。GTM 可能记录页面浏览等聚合数据，并可能设置必要的 Cookie。
+				</li>
+			</ul>
+			<p>
+				您可以通过浏览器偏好拒绝或删除 Cookie；禁用 Cookie 不影响阅读本站文档。
+			</p>
+
+			<h2>第三方链接</h2>
+			<p>
+				本站链接到各工具的官方仓库与文档等外部站点。这些站点有各自的隐私政策，本站不对其数据处理方式负责。
+			</p>
+
+			<h2>儿童隐私</h2>
+			<p>本站不面向 13 岁以下儿童，也不会主动收集其个人信息。</p>
+
+			<h2>您的权利</h2>
+			<p>
+				若您所在地区（如欧盟、英国、加利福尼亚等）的法律赋予您访问、更正、删除或反对处理个人数据的权利，您可以通过下方联系方式提出请求。由于本站自身不保存个人数据，相关请求主要涉及协助您与上述第三方服务商沟通。
+			</p>
+
+			<h2>政策更新</h2>
+			<p>本政策可能随服务变化而更新，修订后会在此页面发布并更新“最后更新”日期。</p>
+
+			<h2>联系方式</h2>
+			<p>
+				与隐私相关的问题请通过 <a
+					href="https://github.com/iautre/opencli.online/issues"
+					target="_blank"
+					rel="noopener noreferrer">GitHub Issues</a
+				> 联系我们。
+			</p>
+		</article>
+	</div>
+</BaseLayout>

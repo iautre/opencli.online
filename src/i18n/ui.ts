@@ -1,5 +1,7 @@
 export type AppLocale = 'zh-CN' | 'en';
 
+export type CategoryKey = 'text' | 'terminal' | 'git' | 'network' | 'cloud' | 'runtime';
+
 export type UiCopy = {
 	lang: string;
 	htmlLang: string;
@@ -9,6 +11,7 @@ export type UiCopy = {
 	defaultKeywords: string;
 	navHome: string;
 	navDocs: string;
+	navAbout: string;
 	langAria: string;
 	langZh: string;
 	langEn: string;
@@ -19,22 +22,30 @@ export type UiCopy = {
 	footerCliDocs: string;
 	footerTech: string;
 	footerLegal: string;
+	footerAbout: string;
+	footerPrivacy: string;
 	structuredWebsiteDesc: string;
 	homeBadge: string;
+	homeTitle: string;
+	homeDescription: string;
+	homeKeywords: string;
 	homeTitlePrefix: string;
 	homeTitleAccent: string;
 	homeTitleSuffix: string;
 	homeLead: string;
 	ctaBrowse: string;
-	ctaStartEnterprise: string;
+	ctaStart: string;
 	sectionIndex: string;
-	sectionPlatforms: string;
-	sectionPlatformsLead: string;
+	sectionTools: string;
+	sectionToolsLead: string;
+	toolCount: string;
 	readDoc: string;
+	docTitleSuffix: string;
 	breadcrumbHome: string;
 	breadcrumbDocs: string;
 	copyBtn: string;
 	copiedBtn: string;
+	categories: Record<CategoryKey, string>;
 };
 
 const zh: UiCopy = {
@@ -43,41 +54,58 @@ const zh: UiCopy = {
 	ogLocale: 'zh_CN',
 	defaultTitle: 'OpenCLI Online',
 	defaultDescription:
-		'OpenCLI Online — 多平台 CLI 文档：安装、配置、命令说明与官方链接。',
+		'OpenCLI Online — 真实开源 CLI 工具目录与命令速查：安装步骤、常用命令表、实用示例与排错。',
 	defaultKeywords:
-		'OpenCLI,CLI,命令行,企业微信,wecom-cli,飞书,钉钉,Slack,文档,opencli.online',
+		'OpenCLI,CLI,命令行工具,开源CLI,jq,ripgrep,fd,gh,curl,docker,kubectl,pnpm,uv,命令速查,opencli.online',
 	navHome: '首页',
-	navDocs: '平台文档',
+	navDocs: '工具目录',
+	navAbout: '关于',
 	langAria: '界面语言',
 	langZh: '中文',
 	langEn: 'English',
 	logoAria: 'OpenCLI Online 首页',
 	footerTagline:
-		'多平台命令行工具文档：安装步骤、配置说明与全量命令参考，静态托管、便于检索。',
+		'真实开源 CLI 工具目录与命令速查：安装命令、常用命令表、实用示例与常见报错，静态托管、便于检索。',
 	footerSite: '站点',
-	footerPlatforms: '平台文档',
-	footerCliDocs: 'CLI 文档',
+	footerPlatforms: '工具目录',
+	footerCliDocs: '工具文档',
 	footerTech: '技术',
-	footerLegal: '文档仅供查阅；命令行为以各工具发行版为准。',
+	footerLegal: '内容基于各工具官方文档整理；命令行为以对应发行版为准。',
+	footerAbout: '关于本站',
+	footerPrivacy: '隐私政策',
 	structuredWebsiteDesc:
-		'多平台命令行工具文档：企业通用、飞书、钉钉、企业微信（wecom-cli）、Slack 等安装与命令参考。',
-	homeBadge: 'CLI 文档站',
-	homeTitlePrefix: '多平台 ',
+		'开源 CLI 工具目录与命令速查：jq、yq、ripgrep、fd、bat、eza、fzf、tmux、zoxide、starship、gh、git、lazygit、curl、httpie、rsync、cloudflared、docker、kubectl、wrangler、pnpm、uv、mise、nvm 的安装、常用命令、示例与排错。',
+	homeBadge: '开源 CLI 工具目录',
+	homeTitle: 'OpenCLI Online — 开源 CLI 工具目录与命令速查',
+	homeDescription:
+		'OpenCLI Online 收录 24 个日常高频的真实开源命令行工具：安装步骤、常用命令速查表、实用示例与常见报错，全部命令可一键复制。',
+	homeKeywords:
+		'OpenCLI,CLI,命令行工具,开源CLI,jq,yq,ripgrep,fd,bat,eza,fzf,tmux,zoxide,starship,gh,git,lazygit,curl,httpie,rsync,cloudflared,docker,kubectl,wrangler,pnpm,uv,mise,nvm,命令速查,opencli.online',
+	homeTitlePrefix: '真实开源 ',
 	homeTitleAccent: 'CLI',
-	homeTitleSuffix: ' 文档与官方入口',
+	homeTitleSuffix: ' 工具目录与命令速查',
 	homeLead:
-		'覆盖企业通用场景与飞书、钉钉、企业微信、Slack 等协作平台。环境要求、安装命令、全量子命令与一键复制代码块，开箱即查。',
-	ctaBrowse: '浏览平台文档',
-	ctaStartEnterprise: '从企业 CLI 开始',
-	sectionIndex: '文档索引 //',
-	sectionPlatforms: '平台文档',
-	sectionPlatformsLead:
-		'每个平台独立 Markdown 源文件，构建时由 Astro Content Collections 生成静态页面，利于检索与部署。',
-	readDoc: '阅读文档',
+		'收录 24 个日常高频的开源命令行工具：jq、ripgrep、fd、fzf、gh、curl、docker、kubectl、pnpm、uv 等。每个工具独立一页，含安装命令、常用命令表、实用示例与常见报错，一键复制即可使用。',
+	ctaBrowse: '浏览工具目录',
+	ctaStart: '从 jq 速查开始',
+	sectionIndex: '工具目录 //',
+	sectionTools: '全部工具',
+	sectionToolsLead: '按使用场景分组；每个工具独立页面，命令与示例均可一键复制。',
+	toolCount: '个工具',
+	readDoc: '查看速查',
+	docTitleSuffix: '命令速查与安装',
 	breadcrumbHome: '首页',
-	breadcrumbDocs: '文档',
+	breadcrumbDocs: '工具目录',
 	copyBtn: '复制',
 	copiedBtn: '已复制',
+	categories: {
+		text: '文本与数据',
+		terminal: '终端效率',
+		git: 'Git 与协作',
+		network: '网络与传输',
+		cloud: '容器与云',
+		runtime: '运行时与包管理',
+	},
 };
 
 const en: UiCopy = {
@@ -86,42 +114,58 @@ const en: UiCopy = {
 	ogLocale: 'en_US',
 	defaultTitle: 'OpenCLI Online',
 	defaultDescription:
-		'OpenCLI Online — multi-platform CLI docs: install, configure, commands, and official links.',
+		'OpenCLI Online — a directory of real open-source CLI tools with quick command references: installation, common commands, examples, and troubleshooting.',
 	defaultKeywords:
-		'OpenCLI,CLI,command line,WeCom,wecom-cli,Feishu,DingTalk,Slack,documentation,opencli.online',
+		'OpenCLI,CLI,command line,open source CLI,jq,ripgrep,fd,gh,curl,docker,kubectl,pnpm,uv,command reference,opencli.online',
 	navHome: 'Home',
-	navDocs: 'Platform docs',
+	navDocs: 'Tools',
+	navAbout: 'About',
 	langAria: 'Language',
 	langZh: '中文',
 	langEn: 'English',
 	logoAria: 'OpenCLI Online home',
 	footerTagline:
-		'Multi-platform CLI documentation: install steps, configuration, and full command reference — static hosting, easy to search.',
+		'A directory of real open-source CLI tools with quick command references: install commands, cheat sheets, examples, and troubleshooting — static and searchable.',
 	footerSite: 'Site',
-	footerPlatforms: 'Platform docs',
-	footerCliDocs: 'CLI docs',
+	footerPlatforms: 'Tools',
+	footerCliDocs: 'Tool docs',
 	footerTech: 'Tech',
-	footerLegal:
-		'Docs are for reference only; actual CLI behavior depends on each tool’s release.',
+	footerLegal: 'Content compiled from each tool’s official documentation; behavior follows the released version.',
+	footerAbout: 'About',
+	footerPrivacy: 'Privacy Policy',
 	structuredWebsiteDesc:
-		'Multi-platform CLI documentation: enterprise, Feishu, DingTalk, WeCom (wecom-cli), Slack — install and command reference.',
-	homeBadge: 'CLI DOCS',
-	homeTitlePrefix: 'Multi-platform ',
+		'Open-source CLI tool directory and quick command reference: install, common commands, examples, and troubleshooting for jq, yq, ripgrep, fd, bat, eza, fzf, tmux, zoxide, starship, gh, git, lazygit, curl, httpie, rsync, cloudflared, docker, kubectl, wrangler, pnpm, uv, mise, and nvm.',
+	homeBadge: 'OPEN-SOURCE CLI DIRECTORY',
+	homeTitle: 'OpenCLI Online — Open-source CLI tools & command reference',
+	homeDescription:
+		'OpenCLI Online covers 24 everyday open-source command-line tools with install steps, command cheat sheets, practical examples, and common errors — every command copyable.',
+	homeKeywords:
+		'OpenCLI,CLI,command line,open source CLI,jq,yq,ripgrep,fd,bat,eza,fzf,tmux,zoxide,starship,gh,git,lazygit,curl,httpie,rsync,cloudflared,docker,kubectl,wrangler,pnpm,uv,mise,nvm,command reference,opencli.online',
+	homeTitlePrefix: 'Real open-source ',
 	homeTitleAccent: 'CLI',
-	homeTitleSuffix: ' docs & official entry points',
+	homeTitleSuffix: ' tools & command reference',
 	homeLead:
-		'Enterprise, Feishu, DingTalk, WeCom, Slack, and more. Requirements, install commands, full subcommands, and copy-friendly code blocks.',
-	ctaBrowse: 'Browse platform docs',
-	ctaStartEnterprise: 'Start with Enterprise CLI',
-	sectionIndex: 'INDEX //',
-	sectionPlatforms: 'Platform documentation',
-	sectionPlatformsLead:
-		'Each platform has its own Markdown source; Astro Content Collections build static pages for search and deployment.',
-	readDoc: 'Read docs',
+		'24 everyday open-source command-line tools — jq, ripgrep, fd, fzf, gh, curl, docker, kubectl, pnpm, uv, and more. One page per tool with install steps, a command cheat sheet, practical examples, and common errors. Copy and run.',
+	ctaBrowse: 'Browse tools',
+	ctaStart: 'Start with jq',
+	sectionIndex: 'TOOLS //',
+	sectionTools: 'All tools',
+	sectionToolsLead: 'Grouped by workflow; each tool has its own page with copyable commands and examples.',
+	toolCount: 'tools',
+	readDoc: 'Open cheat sheet',
+	docTitleSuffix: 'command reference & install',
 	breadcrumbHome: 'Home',
-	breadcrumbDocs: 'Docs',
+	breadcrumbDocs: 'Tools',
 	copyBtn: 'Copy',
 	copiedBtn: 'Copied',
+	categories: {
+		text: 'Text & Data',
+		terminal: 'Terminal',
+		git: 'Git & Collaboration',
+		network: 'Network & Transfer',
+		cloud: 'Containers & Cloud',
+		runtime: 'Runtimes & Package Managers',
+	},
 };
 
 export const ui: Record<AppLocale, UiCopy> = {

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const locale = Astro.currentLocale ?? 'zh-CN';
+---
+
+<BaseLayout
+	title="关于本站 | OpenCLI Online"
+	description="OpenCLI Online 是什么、收录范围、内容来源、技术实现与联系方式。"
+	keywords="OpenCLI Online,关于,开源 CLI 工具目录,命令速查,opencli.online"
+	ogType="website"
+	i18nPath="about"
+	breadcrumbCurrent="关于本站"
+>
+	<div class="relative mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+		<nav class="relative text-sm text-slate-500">
+			<a href={getRelativeLocaleUrl(locale, '')} class="transition-colors hover:text-brand-bright"
+				>首页</a
+			>
+			<span class="mx-2 text-slate-600">/</span>
+			<span class="text-slate-400">关于本站</span>
+		</nav>
+		<h1 class="relative mt-4 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+			关于 OpenCLI Online
+		</h1>
+		<article class="doc-prose prose prose-invert prose-slate relative mt-8 max-w-none">
+			<p>
+				OpenCLI Online 是一个静态托管、开源透明的命令行工具参考资料站。和整篇搬运官方手册的做法不同，本站每个工具只做一页速查：它是什么、怎么安装、最常用的命令有哪些、几个能直接复制运行的示例，以及容易踩的坑。
+			</p>
+
+			<h2>收录范围</h2>
+			<p>当前收录 24 个真实存在、仍在维护的开源 CLI 工具，按使用场景分为六类：</p>
+			<ul>
+				<li><strong>文本与数据</strong>：jq、yq、ripgrep、fd、bat、eza</li>
+				<li><strong>终端效率</strong>：fzf、tmux、zoxide、starship</li>
+				<li><strong>Git 与协作</strong>：gh、git、lazygit</li>
+				<li><strong>网络与传输</strong>：curl、httpie、rsync、cloudflared</li>
+				<li><strong>容器与云</strong>：docker、kubectl、wrangler</li>
+				<li><strong>运行时与包管理</strong>：pnpm、uv、mise、nvm</li>
+			</ul>
+
+			<h2>内容来源与准确性</h2>
+			<p>
+				每篇文档都基于对应工具的官方文档、官方仓库 README 与 <code>--help</code> 输出整理，页头提供指向官方仓库/文档的链接。命令与参数会随版本变化，实际行为以你安装的发行版为准；如果发现命令过时或示例有误，欢迎在
+				<a
+					href="https://github.com/iautre/opencli.online/issues"
+					target="_blank"
+					rel="noopener noreferrer">GitHub Issues</a
+				>指出。
+			</p>
+
+			<h2>技术与托管</h2>
+			<p>
+				站点使用 Astro 与 Tailwind CSS 构建，所有页面在构建时静态预渲染为 HTML，通过 Cloudflare Workers 分发。英文版位于 <code>/en/</code>，与中文页面一一对应并互相标注 hreflang。源码托管于
+				<a
+					href="https://github.com/iautre/opencli.online"
+					target="_blank"
+					rel="noopener noreferrer">github.com/iautre/opencli.online</a
+				>。
+			</p>
+
+			<h2>广告与统计</h2>
+			<p>
+				本站通过 Google AdSense 展示广告以覆盖域名与托管成本，并使用 Google Tag Manager 统计页面访问量。本站自身不设账户、评论或表单，详细说明见<a
+					href={getRelativeLocaleUrl(locale, 'privacy')}>隐私政策</a
+				>。
+			</p>
+
+			<h2>免责声明</h2>
+			<p>
+				本站与所收录工具的作者及维护者没有隶属关系，也不代表其官方。所有工具名称与商标归各自所有者。文档仅供查阅参考。
+			</p>
+
+			<h2>联系</h2>
+			<p>
+				纠错、建议或合作：<a
+					href="https://github.com/iautre/opencli.online/issues"
+					target="_blank"
+					rel="noopener noreferrer">提交 GitHub Issue</a
+				>。
+			</p>
+		</article>
+	</div>
+</BaseLayout>
