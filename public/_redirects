@@ -1,3 +1,31 @@
 # Legacy English routes (from when Chinese was the default at /) -> English root
 /en/    /       301
 /en/*   /:splat 301
+
+# Legacy pre-redesign doc URLs -> matching new tool pages
+/docs/feishu       /docs/lark-cli/   301
+/docs/feishu/*     /docs/lark-cli/   301
+/docs/dingtalk     /docs/dws/        301
+/docs/dingtalk/*   /docs/dws/        301
+/docs/wecom        /docs/wecom-cli/  301
+/docs/wecom/*      /docs/wecom-cli/  301
+/docs/wework       /docs/wecom-cli/  301
+/docs/wework/*     /docs/wecom-cli/  301
+/docs/enterprise   /                 301
+/docs/enterprise/* /                 301
+/docs/slack        /                 301
+/docs/slack/*      /                 301
+
+# Legacy Chinese URL variants
+/zh/docs/feishu       /zh/docs/lark-cli/   301
+/zh/docs/feishu/*     /zh/docs/lark-cli/   301
+/zh/docs/dingtalk     /zh/docs/dws/        301
+/zh/docs/dingtalk/*   /zh/docs/dws/        301
+/zh/docs/wecom        /zh/docs/wecom-cli/  301
+/zh/docs/wecom/*      /zh/docs/wecom-cli/  301
+/zh/docs/wework       /zh/docs/wecom-cli/  301
+/zh/docs/wework/*     /zh/docs/wecom-cli/  301
+/zh/docs/enterprise   /zh/                 301
+/zh/docs/enterprise/* /zh/                 301
+/zh/docs/slack        /zh/                 301
+/zh/docs/slack/*      /zh/                 301
