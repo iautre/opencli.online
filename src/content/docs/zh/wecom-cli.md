@@ -1,6 +1,6 @@
 ---
 title: wecom-cli
-description: 企业微信官方 CLI：覆盖消息、文档、表格、日程、待办、会议、微盘、通讯录等；用智能机器人凭证授权，无需登录企业微信。
+description: 企业微信官方 CLI：覆盖消息、文档、表格、日程、待办、会议、微盘、通讯录等；使用智能机器人凭证授权。
 category: collab
 order: 4
 repo: https://open.work.weixin.qq.com/help2/pc/21676
@@ -18,7 +18,7 @@ repo: https://open.work.weixin.qq.com/help2/pc/21676
 
 ## 概述
 
-`wecom-cli` 是企业微信官方推出的命令行工具，覆盖消息、邮件、在线文档、在线表格、智能表格、智能文档、日程、会议、待办、微盘、通讯录等业务。授权方式是**智能机器人凭证**：在终端执行授权命令生成二维码，用企业微信扫码创建并绑定机器人，或改为手动填入机器人的 Bot ID 与 Secret。整个过程**不需要登录企业微信账号，也不需要导出 Cookie**。支持 macOS、Linux、Windows 与鸿蒙 PC，要求 Node.js 18+。
+`wecom-cli` 是企业微信官方推出的命令行工具，覆盖消息、邮件、在线文档、在线表格、智能表格、智能文档、日程、会议、待办、微盘、通讯录等业务。授权方式是**智能机器人凭证**：在终端执行授权命令生成二维码，用企业微信扫码创建并绑定机器人，或改为手动填入机器人的 Bot ID 与 Secret。整个过程**只使用智能机器人凭证，不需要账号密码，也不需要导出 Cookie**。支持 macOS、Linux、Windows 与鸿蒙 PC，要求 Node.js 18+。
 
 ## 安装
 
@@ -61,7 +61,7 @@ repo: https://open.work.weixin.qq.com/help2/pc/21676
 ## 实用示例
 
 ```bash
-# 1. 安装并授权智能机器人（扫码创建绑定，无需登录企业微信）
+# 1. 安装并授权智能机器人（扫码创建并绑定机器人）
 npm install -g @wecom/cli
 wecom-cli auth init
 

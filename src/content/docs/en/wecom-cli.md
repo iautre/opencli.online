@@ -1,6 +1,6 @@
 ---
 title: wecom-cli
-description: Official WeCom (Enterprise WeChat) CLI for messages, docs, sheets, schedules, todos, meetings, drive, and contacts — authorized by a bot credential, no WeCom login required.
+description: Official WeCom (Enterprise WeChat) CLI for messages, docs, sheets, schedules, todos, meetings, drive, and contacts — authorized with an intelligent bot credential.
 category: collab
 order: 4
 repo: https://open.work.weixin.qq.com/help2/pc/21676
@@ -18,7 +18,7 @@ repo: https://open.work.weixin.qq.com/help2/pc/21676
 
 ## Overview
 
-`wecom-cli` is the official CLI from WeCom (Enterprise WeChat). It covers messages, mail, online docs, sheets, smart sheets, smart docs, schedules, meetings, todos, drive, and contacts. Authorization uses an intelligent bot credential — either scan a QR code in the terminal to create and bind the bot, or type the bot's Bot ID and Secret. No WeCom account login and no cookie export is involved. The platform is macOS, Linux, Windows, and OpenHarmony PC, with Node.js 18+.
+`wecom-cli` is the official CLI from WeCom (Enterprise WeChat). It covers messages, mail, online docs, sheets, smart sheets, smart docs, schedules, meetings, todos, drive, and contacts. Authorization uses an intelligent bot credential — either scan a QR code in the terminal to create and bind the bot, or type the bot's Bot ID and Secret. Only the bot credential is used — no account password and no cookie export are involved. The platform is macOS, Linux, Windows, and OpenHarmony PC, with Node.js 18+.
 
 ## Install
 
@@ -61,7 +61,7 @@ Services include `message`, `mail`, `doc`, `sheet`, `smartsheet`, `smartpage`, `
 ## Examples
 
 ```bash
-# 1. Install and authorize the smart bot (QR code; no WeCom login)
+# 1. Install and authorize the smart bot (QR code creates and binds the bot)
 npm install -g @wecom/cli
 wecom-cli auth init
 
