@@ -89,3 +89,4 @@ npx skills add jackwener/opencli
 - [lark-cli](https://opencli.online/zh/docs/lark-cli/)：飞书官方命令行工具
 - [dws](https://opencli.online/zh/docs/dws/)：钉钉官方 Workspace CLI
 - [wecom-cli](https://opencli.online/zh/docs/wecom-cli/)：企业微信官方 CLI
+- [douyin-open-cli](https://opencli.online/zh/docs/douyin-open-cli/)：抖音开放平台官方 CLI

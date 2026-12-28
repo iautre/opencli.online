@@ -91,7 +91,7 @@ const zh: UiCopy = {
 	defaultDescription:
 		'OpenCLI Online — 真实开源 CLI 工具目录与命令速查：安装步骤、常用命令表、实用示例与排错。',
 	defaultKeywords:
-		'OpenCLI,CLI,命令行工具,开源CLI,jq,ripgrep,fd,gh,curl,docker,kubectl,pnpm,uv,opencli,lark-cli,dws,wecom-cli,命令速查,opencli.online',
+		'OpenCLI,CLI,命令行工具,开源CLI,jq,ripgrep,fd,gh,curl,docker,kubectl,pnpm,uv,opencli,lark-cli,dws,wecom-cli,weibo-cli,douyin-open-cli,tmeet,gwscli,命令速查,opencli.online',
 	navHome: '首页',
 	navDocs: '工具目录',
 	navAbout: '关于',
@@ -109,18 +109,18 @@ const zh: UiCopy = {
 	footerAbout: '关于本站',
 	footerPrivacy: '隐私政策',
 	structuredWebsiteDesc:
-		'开源 CLI 工具目录与命令速查：jq、yq、ripgrep、fd、bat、eza、fzf、tmux、zoxide、starship、gh、git、lazygit、curl、httpie、rsync、cloudflared、docker、kubectl、wrangler、pnpm、uv、mise、nvm，以及 opencli、lark-cli（飞书）、dws（钉钉）、wecom-cli（企业微信）的安装、常用命令、示例与排错。',
+		'开源 CLI 工具目录与命令速查：jq、yq、ripgrep、fd、bat、eza、fzf、tmux、zoxide、starship、gh、git、lazygit、curl、httpie、rsync、cloudflared、docker、kubectl、wrangler、pnpm、uv、mise、nvm，以及 opencli、lark-cli（飞书）、dws（钉钉）、wecom-cli（企业微信）、weibo-cli（微博）、douyin-open-cli（抖音）、tmeet（腾讯会议）、gwscli（Google Workspace）的安装、常用命令、示例与排错。',
 	homeBadge: '开源 CLI 工具目录',
 	homeTitle: 'OpenCLI Online — 开源 CLI 工具目录与命令速查',
 	homeDescription:
-		'OpenCLI Online 收录 28 个日常高频的真实开源命令行工具：安装步骤、常用命令速查表、实用示例与常见报错，全部命令可一键复制。',
+		'OpenCLI Online 收录 32 个日常高频的真实开源命令行工具：安装步骤、常用命令速查表、实用示例与常见报错，全部命令可一键复制。',
 	homeKeywords:
-		'OpenCLI,CLI,命令行工具,开源CLI,jq,yq,ripgrep,fd,bat,eza,fzf,tmux,zoxide,starship,gh,git,lazygit,curl,httpie,rsync,cloudflared,docker,kubectl,wrangler,pnpm,uv,mise,nvm,opencli,lark-cli,dws,wecom-cli,飞书CLI,钉钉CLI,企业微信CLI,命令速查,opencli.online',
+		'OpenCLI,CLI,命令行工具,开源CLI,jq,yq,ripgrep,fd,bat,eza,fzf,tmux,zoxide,starship,gh,git,lazygit,curl,httpie,rsync,cloudflared,docker,kubectl,wrangler,pnpm,uv,mise,nvm,opencli,lark-cli,dws,wecom-cli,weibo-cli,douyin-open-cli,tmeet,gwscli,飞书CLI,钉钉CLI,企业微信CLI,微博CLI,抖音CLI,腾讯会议CLI,Google Workspace CLI,命令速查,opencli.online',
 	homeTitlePrefix: '真实开源 ',
 	homeTitleAccent: 'CLI',
 	homeTitleSuffix: ' 工具目录与命令速查',
 	homeLead:
-		'收录 28 个日常高频的开源命令行工具：jq、ripgrep、fd、fzf、gh、curl、docker、kubectl、pnpm、uv，以及 opencli、飞书 lark-cli、钉钉 dws、企业微信 wecom-cli 等。每个工具独立一页，含安装命令、常用命令表、实用示例与常见报错，一键复制即可使用。',
+		'收录 32 个日常高频的开源命令行工具：jq、ripgrep、fd、fzf、gh、curl、docker、kubectl、pnpm、uv，以及 opencli、飞书 lark-cli、钉钉 dws、企业微信 wecom-cli、微博 weibo-cli、抖音 douyin-open-cli、腾讯会议 tmeet、Google Workspace gwscli 等。每个工具独立一页，含安装命令、常用命令表、实用示例与常见报错，一键复制即可使用。',
 	ctaBrowse: '浏览工具目录',
 	ctaStart: '从 jq 速查开始',
 	sectionIndex: '工具目录 //',
@@ -133,7 +133,7 @@ const zh: UiCopy = {
 	breadcrumbDocs: '工具目录',
 	copyBtn: '复制',
 	copiedBtn: '已复制',
-	ogImageAlt: 'OpenCLI Online — 28 个真实开源 CLI 工具与命令速查',
+	ogImageAlt: 'OpenCLI Online — 32 个真实开源 CLI 工具与命令速查',
 	breadcrumbAria: '面包屑导航',
 	docMetaSuffix: '含安装命令、常用命令速查表、实用示例与常见报错。',
 	lastUpdatedLabel: '内容更新于',
@@ -146,7 +146,7 @@ const zh: UiCopy = {
 	faq: [
 		{
 			q: 'OpenCLI Online 是什么？',
-			a: 'OpenCLI Online 是一个面向开发者的开源 CLI 工具目录与命令速查站，收录 28 个日常高频的命令行工具，包含文本处理、终端效率、Git、网络、云原生、运行时，以及 opencli、飞书、钉钉、企业微信等办公协作 CLI。每个工具独立一页，包含安装方式、常用命令速查表、可直接复制运行的示例和常见报错排查。',
+			a: 'OpenCLI Online 是一个面向开发者的开源 CLI 工具目录与命令速查站，收录 32 个日常高频的命令行工具，包含文本处理、终端效率、Git、网络、云原生、运行时，以及 opencli、飞书、钉钉、企业微信、微博、抖音、腾讯会议、Google Workspace 等办公协作 CLI。每个工具独立一页，包含安装方式、常用命令速查表、可直接复制运行的示例和常见报错排查。',
 		},
 		{
 			q: '这些命令可以直接复制运行吗？',
@@ -172,7 +172,7 @@ const zh: UiCopy = {
 	notFoundTitle: '页面未找到 | OpenCLI Online',
 	notFoundDesc: '你访问的页面不存在或已移动，可从工具目录重新进入。',
 	notFoundHeading: '404 — 页面未找到',
-	notFoundLead: '这个地址没有对应内容，可能链接有误或页面已调整。可以回到首页，或直接浏览 28 个开源 CLI 工具。',
+	notFoundLead: '这个地址没有对应内容，可能链接有误或页面已调整。可以回到首页，或直接浏览 32 个开源 CLI 工具。',
 	backHome: '返回首页',
 	backTools: '浏览全部工具',
 	categories: {
@@ -194,7 +194,7 @@ const en: UiCopy = {
 	defaultDescription:
 		'OpenCLI Online — a directory of real open-source CLI tools with quick command references: installation, common commands, examples, and troubleshooting.',
 	defaultKeywords:
-		'OpenCLI,CLI,command line,open source CLI,jq,ripgrep,fd,gh,curl,docker,kubectl,pnpm,uv,opencli,lark-cli,dws,wecom-cli,command reference,opencli.online',
+		'OpenCLI,CLI,command line,open source CLI,jq,ripgrep,fd,gh,curl,docker,kubectl,pnpm,uv,opencli,lark-cli,dws,wecom-cli,weibo-cli,douyin-open-cli,tmeet,gwscli,command reference,opencli.online',
 	navHome: 'Home',
 	navDocs: 'Tools',
 	navAbout: 'About',
@@ -212,18 +212,18 @@ const en: UiCopy = {
 	footerAbout: 'About',
 	footerPrivacy: 'Privacy Policy',
 	structuredWebsiteDesc:
-		'Open-source CLI tool directory and quick command reference: install, common commands, examples, and troubleshooting for jq, yq, ripgrep, fd, bat, eza, fzf, tmux, zoxide, starship, gh, git, lazygit, curl, httpie, rsync, cloudflared, docker, kubectl, wrangler, pnpm, uv, mise, nvm, plus opencli, lark-cli (Feishu/Lark), dws (DingTalk), and wecom-cli (WeCom).',
+		'Open-source CLI tool directory and quick command reference: install, common commands, examples, and troubleshooting for jq, yq, ripgrep, fd, bat, eza, fzf, tmux, zoxide, starship, gh, git, lazygit, curl, httpie, rsync, cloudflared, docker, kubectl, wrangler, pnpm, uv, mise, nvm, plus opencli, lark-cli (Feishu/Lark), dws (DingTalk), wecom-cli (WeCom), weibo-cli (Weibo), douyin-open-cli (Douyin), tmeet (Tencent Meeting), and gwscli (Google Workspace).',
 	homeBadge: 'OPEN-SOURCE CLI DIRECTORY',
 	homeTitle: 'OpenCLI Online — Open-source CLI tools & command reference',
 	homeDescription:
-		'OpenCLI Online covers 28 everyday open-source command-line tools with install steps, command cheat sheets, practical examples, and common errors — every command copyable.',
+		'OpenCLI Online covers 32 everyday open-source command-line tools with install steps, command cheat sheets, practical examples, and common errors — every command copyable.',
 	homeKeywords:
-		'OpenCLI,CLI,command line,open source CLI,jq,yq,ripgrep,fd,bat,eza,fzf,tmux,zoxide,starship,gh,git,lazygit,curl,httpie,rsync,cloudflared,docker,kubectl,wrangler,pnpm,uv,mise,nvm,opencli,lark-cli,dws,wecom-cli,Feishu CLI,DingTalk CLI,WeCom CLI,command reference,opencli.online',
+		'OpenCLI,CLI,command line,open source CLI,jq,yq,ripgrep,fd,bat,eza,fzf,tmux,zoxide,starship,gh,git,lazygit,curl,httpie,rsync,cloudflared,docker,kubectl,wrangler,pnpm,uv,mise,nvm,opencli,lark-cli,dws,wecom-cli,weibo-cli,douyin-open-cli,tmeet,gwscli,Feishu CLI,DingTalk CLI,WeCom CLI,Weibo CLI,Douyin CLI,Tencent Meeting CLI,Google Workspace CLI,command reference,opencli.online',
 	homeTitlePrefix: 'Real open-source ',
 	homeTitleAccent: 'CLI',
 	homeTitleSuffix: ' tools & command reference',
 	homeLead:
-		'28 everyday open-source command-line tools — jq, ripgrep, fd, fzf, gh, curl, docker, kubectl, pnpm, uv, plus opencli, Feishu lark-cli, DingTalk dws, and WeCom wecom-cli. One page per tool with install steps, a command cheat sheet, practical examples, and common errors. Copy and run.',
+		'32 everyday open-source command-line tools — jq, ripgrep, fd, fzf, gh, curl, docker, kubectl, pnpm, uv, plus opencli, Feishu lark-cli, DingTalk dws, WeCom wecom-cli, Weibo weibo-cli, Douyin douyin-open-cli, Tencent Meeting tmeet, and Google Workspace gwscli. One page per tool with install steps, a command cheat sheet, practical examples, and common errors. Copy and run.',
 	ctaBrowse: 'Browse tools',
 	ctaStart: 'Start with jq',
 	sectionIndex: 'TOOLS //',
@@ -236,7 +236,7 @@ const en: UiCopy = {
 	breadcrumbDocs: 'Tools',
 	copyBtn: 'Copy',
 	copiedBtn: 'Copied',
-	ogImageAlt: 'OpenCLI Online — 28 real open-source CLI tools and command references',
+	ogImageAlt: 'OpenCLI Online — 32 real open-source CLI tools and command references',
 	breadcrumbAria: 'Breadcrumb',
 	docMetaSuffix: 'Includes install commands, a command cheat sheet, practical examples, and common errors.',
 	lastUpdatedLabel: 'Content updated',
@@ -249,7 +249,7 @@ const en: UiCopy = {
 	faq: [
 		{
 			q: 'What is OpenCLI Online?',
-			a: 'OpenCLI Online is a developer-focused directory of open-source CLI tools and quick command references. It covers 28 everyday command-line tools — text and data, terminal, Git, network, cloud, runtimes, plus workplace CLIs such as opencli, Lark/Feishu lark-cli, DingTalk dws, and WeCom wecom-cli. One page each, with install steps, a command cheat sheet, copyable examples, and common error fixes.',
+			a: 'OpenCLI Online is a developer-focused directory of open-source CLI tools and quick command references. It covers 32 everyday command-line tools — text and data, terminal, Git, network, cloud, runtimes, plus workplace CLIs such as opencli, Lark/Feishu lark-cli, DingTalk dws, WeCom wecom-cli, Weibo weibo-cli, Douyin douyin-open-cli, Tencent Meeting tmeet, and Google Workspace gwscli. One page each, with install steps, a command cheat sheet, copyable examples, and common error fixes.',
 		},
 		{
 			q: 'Can I copy and run the commands directly?',
@@ -275,7 +275,7 @@ const en: UiCopy = {
 	notFoundTitle: 'Page not found | OpenCLI Online',
 	notFoundDesc: 'The page you requested does not exist or has moved. Browse the tool directory instead.',
 	notFoundHeading: '404 — Page not found',
-	notFoundLead: 'There is no content at this address. Head back home or browse all 28 open-source CLI tools.',
+	notFoundLead: 'There is no content at this address. Head back home or browse all 32 open-source CLI tools.',
 	backHome: 'Back to home',
 	backTools: 'Browse all tools',
 	categories: {

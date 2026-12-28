@@ -89,3 +89,4 @@ npx skills add jackwener/opencli
 - [lark-cli](https://opencli.online/docs/lark-cli/): official Lark/Feishu CLI
 - [dws](https://opencli.online/docs/dws/): official DingTalk Workspace CLI
 - [wecom-cli](https://opencli.online/docs/wecom-cli/): official WeCom CLI
+- [douyin-open-cli](https://opencli.online/docs/douyin-open-cli/): official Douyin Open Platform CLI

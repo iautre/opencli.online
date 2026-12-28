@@ -100,3 +100,5 @@ wecom-cli doc search --json '{"keywords":["daily"],"limit":20}' --page-count 2 -
 - [opencli](https://opencli.online/docs/opencli/): browser automation CLI for any website
 - [lark-cli](https://opencli.online/docs/lark-cli/): official Lark/Feishu CLI
 - [dws](https://opencli.online/docs/dws/): official DingTalk Workspace CLI
+- [weibo-cli](https://opencli.online/docs/weibo-cli/): official Weibo Open Platform CLI
+- [tmeet](https://opencli.online/docs/tmeet/): official Tencent Meeting CLI

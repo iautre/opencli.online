@@ -102,3 +102,5 @@ lark-cli schema calendar.events.instance_view
 - [opencli](https://opencli.online/docs/opencli/): browser automation CLI for any website
 - [dws](https://opencli.online/docs/dws/): official DingTalk Workspace CLI
 - [wecom-cli](https://opencli.online/docs/wecom-cli/): official WeCom CLI
+- [tmeet](https://opencli.online/docs/tmeet/): official Tencent Meeting CLI
+- [gwscli](https://opencli.online/docs/gwscli/): official Google Workspace CLI

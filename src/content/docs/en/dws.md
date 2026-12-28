@@ -113,3 +113,5 @@ dws api POST /v1.0/contact/users/search --data '{"queryWord":"engineering","offs
 - [opencli](https://opencli.online/docs/opencli/): browser automation CLI for any website
 - [lark-cli](https://opencli.online/docs/lark-cli/): official Lark/Feishu CLI
 - [wecom-cli](https://opencli.online/docs/wecom-cli/): official WeCom CLI
+- [tmeet](https://opencli.online/docs/tmeet/): official Tencent Meeting CLI
+- [gwscli](https://opencli.online/docs/gwscli/): official Google Workspace CLI

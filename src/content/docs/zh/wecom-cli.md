@@ -100,3 +100,5 @@ wecom-cli doc search --json '{"keywords":["周报"],"limit":20}' --page-count 2 
 - [opencli](https://opencli.online/zh/docs/opencli/)：通用浏览器自动化 CLI
 - [lark-cli](https://opencli.online/zh/docs/lark-cli/)：飞书官方命令行工具
 - [dws](https://opencli.online/zh/docs/dws/)：钉钉官方 Workspace CLI
+- [weibo-cli](https://opencli.online/zh/docs/weibo-cli/)：微博开放平台官方 CLI
+- [tmeet](https://opencli.online/zh/docs/tmeet/)：腾讯会议官方 CLI

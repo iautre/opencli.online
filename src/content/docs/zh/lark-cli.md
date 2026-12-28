@@ -102,3 +102,5 @@ lark-cli schema calendar.events.instance_view
 - [opencli](https://opencli.online/zh/docs/opencli/)：通用浏览器自动化 CLI
 - [dws](https://opencli.online/zh/docs/dws/)：钉钉官方 Workspace CLI
 - [wecom-cli](https://opencli.online/zh/docs/wecom-cli/)：企业微信官方 CLI
+- [tmeet](https://opencli.online/zh/docs/tmeet/)：腾讯会议官方 CLI
+- [gwscli](https://opencli.online/zh/docs/gwscli/)：Google Workspace 官方 CLI
