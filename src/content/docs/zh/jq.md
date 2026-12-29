@@ -31,6 +31,22 @@ repo: https://github.com/jqlang/jq
 
 安装后执行 `jq --version` 确认（推荐 1.7+）。
 
+## 快速验证
+
+安装后无需准备输入文件，可直接运行下面两条自包含检查：
+
+```bash
+jq --version                                          # 建议 jq-1.7.1 或更新
+printf '{"langs":["go","rust","ts"]}\n' | jq -r '.langs[]'
+# go
+# rust
+# ts
+
+printf '{"a":1}\n{"a":2}\n' | jq -s 'map(.a) | add'   # 3
+```
+
+`-s`（`--slurp`）会把多条输入合并成一个数组，是汇总 NDJSON 日志最简单的方式。写脚本时建议配合 `-e`（结果为 `false` / `null` 时返回退出码 1）和 `-c`（每行输出一个紧凑 JSON 对象）。
+
 ## 常用命令速查
 
 | 命令 | 说明 |
@@ -97,3 +113,5 @@ jq -r 'select(.duration_ms > 1000) | "\(.path) \(.duration_ms)ms"' access.ndjson
 - [yq](https://opencli.online/zh/docs/yq/)：YAML / JSON / XML 多格式处理
 - `gron`：把 JSON 拍平成可按行 grep 的赋值语句
 - `jb`、`fx`：交互式 JSON 查看与转换
+- [curl](https://opencli.online/zh/docs/curl/)：请求 JSON API 后管道给 jq
+- [ripgrep](https://opencli.online/zh/docs/ripgrep/)：先筛选 JSONL 日志再解析

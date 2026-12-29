@@ -216,7 +216,7 @@ const en: UiCopy = {
 	homeBadge: 'OPEN-SOURCE CLI DIRECTORY',
 	homeTitle: 'OpenCLI Online — Open-source CLI tools & command reference',
 	homeDescription:
-		'OpenCLI Online covers 32 everyday open-source command-line tools with install steps, command cheat sheets, practical examples, and common errors — every command copyable.',
+		'OpenCLI Online covers 32 open-source CLI tools with install steps, command cheat sheets, examples, and common error fixes.',
 	homeKeywords:
 		'OpenCLI,CLI,command line,open source CLI,jq,yq,ripgrep,fd,bat,eza,fzf,tmux,zoxide,starship,gh,git,lazygit,curl,httpie,rsync,cloudflared,docker,kubectl,wrangler,pnpm,uv,mise,nvm,opencli,lark-cli,dws,wecom-cli,weibo-cli,douyin-open-cli,tmeet,gwscli,Feishu CLI,DingTalk CLI,WeCom CLI,Weibo CLI,Douyin CLI,Tencent Meeting CLI,Google Workspace CLI,command reference,opencli.online',
 	homeTitlePrefix: 'Real open-source ',
@@ -238,7 +238,7 @@ const en: UiCopy = {
 	copiedBtn: 'Copied',
 	ogImageAlt: 'OpenCLI Online — 32 real open-source CLI tools and command references',
 	breadcrumbAria: 'Breadcrumb',
-	docMetaSuffix: 'Includes install commands, a command cheat sheet, practical examples, and common errors.',
+	docMetaSuffix: 'Install, commands, examples, and fixes.',
 	lastUpdatedLabel: 'Content updated',
 	prevTool: 'Previous tool',
 	nextTool: 'Next tool',

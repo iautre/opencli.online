@@ -27,6 +27,18 @@ repo: https://github.com/cli/cli
 | Arch Linux | `sudo pacman -S github-cli` |
 | Windows | `winget install --id GitHub.cli` |
 
+## 快速验证
+
+```bash
+gh --version
+gh auth status                       # 检查 GitHub CLI 自身认证状态（浏览器或 GH_TOKEN）
+gh api /user --jq '.login'           # 确认令牌可用
+
+GH_PAGER=cat gh pr list --limit 5    # 脚本中避免进入分页器
+```
+
+在 CI 中应设置 `GH_TOKEN`（或 `GITHUB_TOKEN`），不要走交互式认证流程。用 `-R owner/repo` 指定当前目录之外的仓库；需要程序化处理时组合 `--json` 与 `--jq`。
+
 ## 常用命令速查
 
 | 命令 | 说明 |

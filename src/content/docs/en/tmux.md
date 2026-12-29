@@ -109,3 +109,5 @@ Clone TPM (`git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`),
 - `zellij`: modern multiplexer with layouts and plugins
 - `tmuxp` / `tmuxinator`: declarative project sessions
 - [fzf](https://opencli.online/docs/fzf/): fzf popups inside tmux
+- [lazygit](https://opencli.online/docs/lazygit/): run a Git TUI inside a tmux pane
+- [zoxide](https://opencli.online/docs/zoxide/): jump between project directories

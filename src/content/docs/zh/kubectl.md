@@ -111,3 +111,5 @@ kubectl delete jobs -n prod --field-selector=status.successful=1
 - `k9s`：终端 Kubernetes 管理界面
 - `kind` / `minikube`：本地创建测试集群
 - [docker](https://opencli.online/zh/docs/docker/)：本地构建镜像
+- [jq](https://opencli.online/zh/docs/jq/)：过滤 `kubectl -o json` 输出
+- [curl](https://opencli.online/zh/docs/curl/)：直接调用 Kubernetes API

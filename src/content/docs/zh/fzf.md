@@ -30,6 +30,16 @@ repo: https://github.com/junegunn/fzf
 
 macOS 用 Homebrew 安装后，把 `eval "$(fzf --zsh)"`（bash 用 `eval "$(fzf --bash)"`）写入 shell 配置即可启用按键绑定与补全。
 
+## 快速验证
+
+```bash
+fzf --version
+printf 'apple\nbanana\ncherry\n' | fzf --filter=ban   # banana（非交互模式）
+seq 1 100 | fzf --height 40% --reverse --border
+```
+
+`--filter=PATTERN` 是非交互模式：直接输出匹配结果并退出，脚本与 AI Agent 应使用它，而不是启动 TUI。做交互式文件搜索时，可设置 `FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'` 与 `FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'`。
+
 ## 常用命令速查
 
 | 命令 / 快捷键 | 说明 |

@@ -89,3 +89,5 @@ rg -o 'v\d+\.\d+\.\d+' CHANGELOG.md | sort -u
 - [fd](https://opencli.online/zh/docs/fd/)：按文件名 / 扩展名找文件
 - `ast-grep`：按语法树搜索与重写代码
 - `grep`、`ag`（the_silver_searcher）：传统与早期替代品
+- [fd](https://opencli.online/zh/docs/fd/)：先按文件名筛选再搜索内容
+- [git](https://opencli.online/zh/docs/git/)：在仓库中结合 gitignore 搜索

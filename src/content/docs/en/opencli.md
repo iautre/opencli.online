@@ -1,6 +1,6 @@
 ---
 title: opencli
-description: Open-source browser automation CLI that turns websites into deterministic commands — 176 built-in site adapters plus browser primitives for AI agents.
+description: Open-source browser automation CLI turning websites into deterministic commands — 176 site adapters for AI agents.
 category: collab
 order: 1
 repo: https://opencli.info/

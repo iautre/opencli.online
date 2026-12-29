@@ -28,6 +28,18 @@ repo: https://github.com/curl/curl
 | Arch Linux | `sudo pacman -S curl` |
 | Windows | `curl.exe` ships with Windows 10+, or `winget install cURL.cURL` |
 
+## Quick verification
+
+```bash
+curl --version | head -2
+curl -sS -o /dev/null -w 'HTTP %{http_code}, %{time_total}s\n' https://example.com
+# HTTP 200, 0.589372s (timing varies)
+
+curl -sSI https://example.com | head -5               # headers only (HEAD request)
+```
+
+`-sS` hides the progress meter but still prints errors; `-w` exposes status and timing for monitoring scripts. For flaky networks add `--retry 3 --retry-delay 1 --connect-timeout 5`. To inspect an error response body, use `-i` instead of `-I` (HEAD has no body).
+
 ## Common commands
 
 | Command | Description |

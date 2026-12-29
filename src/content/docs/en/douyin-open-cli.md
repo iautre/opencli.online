@@ -1,6 +1,6 @@
 ---
 title: douyin-open-cli
-description: Official Douyin Open Platform CLI for your works, search, uploads and publishing, comments, watch history, and AI avatars — QR login, JSON output, bundled Agent Skill.
+description: Official Douyin Open Platform CLI for works, search, uploads, comments, and AI avatars — QR login and Agent Skill.
 category: collab
 order: 6
 repo: https://developer.open-douyin.com/forum/synthesize/post/6b11b48ad8bbe09fad62690b

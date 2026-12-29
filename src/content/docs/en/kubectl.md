@@ -111,3 +111,5 @@ kubectl delete jobs -n prod --field-selector=status.successful=1
 - `k9s`: terminal UI for Kubernetes
 - `kind` / `minikube`: local test clusters
 - [docker](https://opencli.online/docs/docker/): build images locally
+- [jq](https://opencli.online/docs/jq/): filter `kubectl -o json` output
+- [curl](https://opencli.online/docs/curl/): call the Kubernetes API directly

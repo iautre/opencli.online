@@ -1,6 +1,6 @@
 ---
 title: lark-cli
-description: Official Lark/Feishu open-platform CLI covering Messenger, Docs, Sheets, Base, Calendar, Tasks, Mail, and more — 200+ commands for humans and AI agents.
+description: Official Lark/Feishu CLI covering Messenger, Docs, Sheets, Base, Calendar, Tasks, and Mail — 200+ commands.
 category: collab
 order: 2
 repo: https://open.feishu.cn/

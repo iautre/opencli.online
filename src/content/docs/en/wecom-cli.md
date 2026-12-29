@@ -1,6 +1,6 @@
 ---
 title: wecom-cli
-description: Official WeCom (Enterprise WeChat) CLI for messages, docs, sheets, schedules, todos, meetings, drive, and contacts — authorized with an intelligent bot credential.
+description: Official WeCom CLI for messages, docs, sheets, calendars, todos, meetings, and contacts — bot credential auth.
 category: collab
 order: 4
 repo: https://open.work.weixin.qq.com/help2/pc/21676

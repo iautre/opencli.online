@@ -1,6 +1,6 @@
 ---
 title: gwscli
-description: Official Google Workspace CLI for Gmail, Calendar, Chat, Drive, Docs, Sheets, Slides, People, and Tasks — OAuth 2.0 login, JSON output, and bundled Agent Skills.
+description: Official Google Workspace CLI for Gmail, Calendar, Chat, Drive, Docs, Sheets, and Tasks — OAuth 2.0, Agent Skills.
 category: collab
 order: 8
 repo: https://developers.google.com/workspace/guides/workspace-cli

@@ -1,6 +1,6 @@
 ---
 title: dws
-description: Official DingTalk Workspace CLI (dws) for contacts, chat, calendar, todos, approvals, docs, AI Table, minutes, and mail — built for humans and AI agents.
+description: Official DingTalk Workspace CLI for contacts, chat, calendar, todos, approvals, docs, and mail — for AI agents.
 category: collab
 order: 3
 repo: https://open.dingtalk.com/

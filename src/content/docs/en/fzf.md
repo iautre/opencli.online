@@ -30,6 +30,16 @@ repo: https://github.com/junegunn/fzf
 
 After installing with Homebrew or a package manager, enable shell integration by adding `eval "$(fzf --zsh)"` (or `--bash`) to your shell rc file.
 
+## Quick verification
+
+```bash
+fzf --version
+printf 'apple\nbanana\ncherry\n' | fzf --filter=ban   # banana (non-interactive)
+seq 1 100 | fzf --height 40% --reverse --border
+```
+
+`--filter=PATTERN` is the non-interactive mode: it prints matches and exits, which is what scripts and AI agents should use instead of launching a TUI. For interactive file search, set `FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'` and `FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'`.
+
 ## Common commands / key bindings
 
 | Command / key | Description |

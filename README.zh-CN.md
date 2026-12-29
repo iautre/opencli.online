@@ -1,10 +1,15 @@
 # OpenCLI Online（中文文档）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![线上站点](https://img.shields.io/badge/site-opencli.online-0f766e)](https://opencli.online)
+[![English README](https://img.shields.io/badge/English-README.md-0f766e)](./README.md)
+
 真实开源 CLI 工具目录与命令速查站，静态构建、中英双语。
 
 - **线上站点（英文默认）：** [https://opencli.online](https://opencli.online)
 - **中文站点：** [https://opencli.online/zh/](https://opencli.online/zh/)
 - **English README (primary):** [README.md](./README.md)
+- **源码：** [github.com/iautre/opencli.online](https://github.com/iautre/opencli.online)，采用 [MIT 开源协议](./LICENSE)
 
 > 本文件是中文版说明；英文版 `README.md` 为主文档，内容更新以英文版为准。
 
@@ -80,11 +85,11 @@ OpenCLI Online 收录 **32 个持续维护的真实开源命令行工具**，每
 - 内容结构便于摘录：先给定义，命令与报错用表格，示例可复制，首页提供成对 FAQ
 - 文档页显示「内容更新于」日期，与结构化数据 `dateModified` 保持一致
 
-**部署后建议**
+**持续维护**
 
-1. 在 Google Search Console 与 Bing Webmaster Tools 提交 `https://opencli.online/sitemap-index.xml`，并对首页申请编入索引。
-2. 确认 `/llms.txt`、`/llms-full.txt`、`/robots.txt`、`/og-image.png` 可访问。
-3. 可用 Schema Markup Validator 或 Google Rich Results Test 复核结构化数据。
+1. `https://opencli.online/sitemap-index.xml` 已提交至 Google Search Console 与 Bing Webmaster Tools；发布新一批工具后可再次请求编入索引。
+2. 新增页面 URL 通过 IndexNow 提交至 `api.indexnow.org` 与 `www.bing.com/indexnow`，密钥文件位于 `/c44ba37c6efc46d6bde7f8de0f35807b.txt`。
+3. 确认 `/llms.txt`、`/llms-full.txt`、`/robots.txt`、`/og-image.png` 可访问；模板改动后可用 Schema Markup Validator 或 Google Rich Results Test 复核结构化数据。
 
 ## 技术栈
 
@@ -118,8 +123,11 @@ SITE_URL=https://preview.example.com npm run build
 .
 ├── astro.config.mjs           # site、i18n、sitemap、Tailwind、Cloudflare adapter
 ├── wrangler.jsonc             # Cloudflare Workers 配置（assets → ./dist）
+├── LICENSE                    # MIT 开源协议
 ├── public/
+│   ├── _redirects             # 旧地址 301 跳转
 │   ├── ads.txt                # AdSense 验证
+│   ├── c44ba37c....txt        # IndexNow 密钥
 │   ├── favicon.svg / .ico
 │   ├── logo.png               # 512×512 站点标志
 │   ├── og-image.png           # 1200×630 分享图
@@ -138,8 +146,8 @@ SITE_URL=https://preview.example.com npm run build
     └── pages/
         ├── index.astro, about.astro, privacy.astro, 404.astro
         ├── docs/[slug].astro
-        ├── en/index.astro, en/about.astro, en/privacy.astro
-        ├── en/docs/[slug].astro
+        ├── zh/index.astro, zh/about.astro, zh/privacy.astro
+        ├── zh/docs/[slug].astro
         └── llms.txt.ts, llms-full.txt.ts
 ```
 
@@ -151,7 +159,7 @@ SITE_URL=https://preview.example.com npm run build
 ---
 title: jq                                   # 工具名
 description: 命令行 JSON 处理器……            # 一句话简介，用于卡片、meta description 与 llms.txt
-category: text                              # text | terminal | git | network | cloud | runtime
+category: text                              # text | terminal | git | network | cloud | runtime | collab
 order: 1                                    # 同分类内排序
 repo: https://github.com/jqlang/jq          # 官方仓库或文档地址
 ---
@@ -179,7 +187,7 @@ repo: https://github.com/jqlang/jq          # 官方仓库或文档地址
 
 - 默认语言 `en` 位于 `/`，中文位于 `/zh/`（`prefixDefaultLocale: false`，通过 `{ path: 'zh', codes: ['zh-CN'] }` 映射）。
 - 中英文工具 slug 一致（`/docs/jq/` ↔ `/zh/docs/jq/`）。
-- 旧的 `/en/*` 地址通过 `public/_redirects` 301 跳转到根路径对应地址。
+- 旧的 `/en/*` 地址以及改版前的 `/docs/feishu`、`/docs/dingtalk`、`/docs/wecom`、`/docs/wework`、`/docs/enterprise`、`/docs/slack` 等地址，通过 `public/_redirects` 301 跳转到当前对应页面。
 - `BaseLayout` 根据 `i18nPath` 生成 canonical、hreflang、语言切换链接与 JSON-LD `inLanguage`。
 - 界面文案与 FAQ 位于 `src/i18n/ui.ts`，`UiCopy` 类型约束中英文必须同时补全。
 
@@ -206,6 +214,12 @@ Cloudflare Workers 通过 Git 集成在每次推送 `main` 时自动构建部署
 - 在 [github.com/iautre/opencli.online](https://github.com/iautre/opencli.online) 提交 Issue 或 Pull Request
 - 改动保持小而准确，命令变更请附官方文档或 release notes 依据
 - 中英文页面需同步更新
+
+## 开源协议
+
+本站源码与本站在原创文档采用 [MIT 协议](./LICENSE)，允许在保留版权与许可声明的前提下自由使用、修改和分发。
+
+该协议**不覆盖**本站收录的第三方 CLI 工具：它们的源码、名称、标志与商标归各自作者及权利人所有，请以其官方仓库或文档为准。
 
 ## 免责声明
 

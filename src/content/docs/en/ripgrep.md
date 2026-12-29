@@ -89,3 +89,5 @@ rg -o 'v\d+\.\d+\.\d+' CHANGELOG.md | sort -u
 - [fd](https://opencli.online/docs/fd/): find files by name or extension
 - `ast-grep`: syntax-tree aware search and rewrite
 - `grep`, `ag` (the silver searcher): older alternatives
+- [fd](https://opencli.online/docs/fd/): pick files by name, then search contents
+- [git](https://opencli.online/docs/git/): use gitignore-aware search in repos

@@ -1,10 +1,15 @@
 # OpenCLI Online
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Live site](https://img.shields.io/badge/site-opencli.online-0f766e)](https://opencli.online)
+[![中文文档](https://img.shields.io/badge/中文-README.zh--CN.md-0f766e)](./README.zh-CN.md)
+
 A static, bilingual directory of real open-source command-line tools with quick command references.
 
 - **Live site (English, default):** [https://opencli.online](https://opencli.online)
 - **中文站点:** [https://opencli.online/zh/](https://opencli.online/zh/)
 - **中文 README:** [README.zh-CN.md](./README.zh-CN.md)
+- **Source:** [github.com/iautre/opencli.online](https://github.com/iautre/opencli.online) — open source under the [MIT License](./LICENSE)
 
 ## Overview
 
@@ -44,7 +49,7 @@ The site is fully static, pre-rendered at build time, and available in **English
 | `/privacy/`, `/zh/privacy/` | Data, cookies, ads, and analytics disclosure |
 | `/404.html` | Custom not-found page (`noindex`) |
 | `/sitemap-index.xml` | XML sitemap with `hreflang` alternates and `lastmod` |
-| `/_redirects` | 301 redirects from legacy `/en/*` URLs to the English root |
+| `/_redirects` | 301 redirects from legacy `/en/*` and pre-rebrand `/docs/*` URLs (feishu, dingtalk, wecom, wework, enterprise, slack) to their current pages |
 | `/robots.txt` | Crawl rules, explicitly allowing search and AI crawlers |
 | `/llms.txt` | Compact Markdown index for LLMs and answer engines |
 | `/llms-full.txt` | Full text of all 64 tool pages for LLM ingestion |
@@ -80,11 +85,11 @@ Everything below is generated at build time — no runtime dependencies.
 - Answer-friendly content structure: definition first, tables for commands and errors, copyable examples, explicit FAQ blocks
 - Visible "Content updated" date on every tool page, mirroring the structured-data `dateModified`
 
-**After deploying**
+**Ongoing SEO maintenance**
 
-1. Submit `https://opencli.online/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools, then request indexing for the home pages.
-2. Check `/llms.txt`, `/llms-full.txt`, `/robots.txt`, and `/og-image.png` are reachable.
-3. Optionally validate structured data with the Schema Markup Validator or Google Rich Results Test.
+1. `https://opencli.online/sitemap-index.xml` is submitted in Google Search Console and Bing Webmaster Tools; request indexing again when publishing a new batch of tools.
+2. New batch URLs are submitted to IndexNow (`api.indexnow.org` and `www.bing.com/indexnow`) using the key at `/c44ba37c6efc46d6bde7f8de0f35807b.txt`.
+3. Verify `/llms.txt`, `/llms-full.txt`, `/robots.txt`, and `/og-image.png` are reachable, and validate structured data with the Schema Markup Validator or Google Rich Results Test when changing templates.
 
 ## Tech stack
 
@@ -118,8 +123,11 @@ SITE_URL=https://preview.example.com npm run build
 .
 ├── astro.config.mjs           # Astro config: site, i18n, sitemap, Tailwind, Cloudflare adapter
 ├── wrangler.jsonc             # Cloudflare Workers config (assets → ./dist)
+├── LICENSE                    # MIT License
 ├── public/
+│   ├── _redirects             # 301 redirects for legacy URLs
 │   ├── ads.txt                # AdSense verification
+│   ├── c44ba37c....txt        # IndexNow key
 │   ├── favicon.svg / .ico
 │   ├── logo.png               # 512×512 organization logo
 │   ├── og-image.png           # 1200×630 social card
@@ -138,8 +146,8 @@ SITE_URL=https://preview.example.com npm run build
     └── pages/
         ├── index.astro, about.astro, privacy.astro, 404.astro
         ├── docs/[slug].astro
-        ├── en/index.astro, en/about.astro, en/privacy.astro
-        ├── en/docs/[slug].astro
+        ├── zh/index.astro, zh/about.astro, zh/privacy.astro
+        ├── zh/docs/[slug].astro
         └── llms.txt.ts, llms-full.txt.ts
 ```
 
@@ -151,7 +159,7 @@ Each tool page is a Markdown file with this frontmatter:
 ---
 title: jq                                   # tool name
 description: 命令行 JSON 处理器……            # one-sentence summary (used in cards, meta description, llms.txt)
-category: text                              # text | terminal | git | network | cloud | runtime
+category: text                              # text | terminal | git | network | cloud | runtime | collab
 order: 1                                    # ordering within the category
 repo: https://github.com/jqlang/jq          # official repo or docs URL
 ---
@@ -179,7 +187,7 @@ Recommended section order (Chinese and English should mirror each other):
 
 - Default locale is `en` at `/`; Chinese lives at `/zh/` (`prefixDefaultLocale: false`, mapped via `{ path: 'zh', codes: ['zh-CN'] }`).
 - Tool slugs are identical across locales (`/docs/jq/` ↔ `/zh/docs/jq/`).
-- Legacy `/en/*` URLs 301-redirect to their root equivalents via `public/_redirects`.
+- Legacy `/en/*` URLs and pre-rebrand `/docs/*` URLs (feishu, dingtalk, wecom, wework, enterprise, slack) 301-redirect to their current equivalents via `public/_redirects`.
 - `BaseLayout` derives canonical, hreflang, language switcher links, and JSON-LD `inLanguage` from `i18nPath`.
 - UI copy and FAQ entries live in `src/i18n/ui.ts`; both locales are required by the `UiCopy` type.
 
@@ -206,6 +214,12 @@ Corrections, outdated commands, and new tool suggestions are welcome:
 - Open an issue or pull request at [github.com/iautre/opencli.online](https://github.com/iautre/opencli.online)
 - Keep each change small and factual; cite the official documentation or release notes for command changes
 - Ensure Chinese and English pages stay in sync
+
+## License
+
+The site source code and the original documentation written for OpenCLI Online are licensed under the [MIT License](./LICENSE). You are free to use, copy, modify, and redistribute them with attribution.
+
+This license does **not** cover the CLI tools listed here: their source code, names, logos, and trademarks belong to their respective authors and licensors and are linked to their official repositories or documentation.
 
 ## Disclaimer
 

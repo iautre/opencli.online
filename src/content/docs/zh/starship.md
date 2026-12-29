@@ -121,3 +121,5 @@ starship preset plain-text-symbols -o ~/.config/starship.toml
 - `powerlevel10k`：zsh 专属的快速提示符主题
 - `oh-my-posh`：另一款跨 shell 提示符引擎
 - [fzf](https://opencli.online/zh/docs/fzf/)：终端交互增强
+- [zoxide](https://opencli.online/zh/docs/zoxide/)：与提示符配合的智能 `cd`
+- [tmux](https://opencli.online/zh/docs/tmux/)：单终端内保持会话

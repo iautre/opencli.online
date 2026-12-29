@@ -101,3 +101,5 @@ rsync -av -e "ssh -p 2222 -i ~/.ssh/id_ed25519" ./dist/ deploy@203.0.113.10:/srv
 - `rclone`: cloud/object storage sync (S3, R2…)
 - `scp` / `sftp`: one-off remote copies
 - `unison`: bidirectional sync
+- [curl](https://opencli.online/docs/curl/): transfer single files over HTTP(S)
+- [cloudflared](https://opencli.online/docs/cloudflared/): reach remote hosts without a public IP

@@ -31,6 +31,22 @@ repo: https://github.com/jqlang/jq
 
 Verify with `jq --version` (1.7+ recommended).
 
+## Quick verification
+
+Run these self-contained checks right after install — no input files needed:
+
+```bash
+jq --version                                          # jq-1.7.1 or newer
+printf '{"langs":["go","rust","ts"]}\n' | jq -r '.langs[]'
+# go
+# rust
+# ts
+
+printf '{"a":1}\n{"a":2}\n' | jq -s 'map(.a) | add'   # 3
+```
+
+`-s` (`--slurp`) reads all inputs into one array, the simplest way to aggregate NDJSON logs. In scripts, prefer `-e` (exit 1 when the result is `false` or `null`) and `-c` (one compact object per line).
+
 ## Common commands
 
 | Command | Description |
@@ -97,3 +113,5 @@ jq -r 'select(.duration_ms > 1000) | "\(.path) \(.duration_ms)ms"' access.ndjson
 - [yq](https://opencli.online/docs/yq/): YAML / JSON / XML processor
 - `gron`: flatten JSON into grep-friendly assignments
 - `jb`, `fx`: interactive JSON viewers
+- [curl](https://opencli.online/docs/curl/): fetch JSON APIs and pipe into jq
+- [ripgrep](https://opencli.online/docs/ripgrep/): search JSONL logs before parsing

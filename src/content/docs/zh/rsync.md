@@ -101,3 +101,5 @@ rsync -av -e "ssh -p 2222 -i ~/.ssh/id_ed25519" ./dist/ deploy@203.0.113.10:/srv
 - `rclone`：对象存储（S3、R2 等）同步
 - `scp` / `sftp`：一次性远程复制
 - `unison`：双向同步
+- [curl](https://opencli.online/zh/docs/curl/)：通过 HTTP(S) 传输单个文件
+- [cloudflared](https://opencli.online/zh/docs/cloudflared/)：无公网 IP 时连接远端主机

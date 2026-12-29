@@ -123,3 +123,5 @@ run '~/.tmux/plugins/tpm/tpm'
 - `zellij`：自带布局与插件系统的现代终端复用器
 - `tmuxp` / `tmuxinator`：用 YAML 声明式管理项目会话
 - [fzf](https://opencli.online/zh/docs/fzf/)：在 tmux 弹窗中做选择
+- [lazygit](https://opencli.online/zh/docs/lazygit/)：在 tmux 面板中运行 Git TUI
+- [zoxide](https://opencli.online/zh/docs/zoxide/)：快速切换项目目录

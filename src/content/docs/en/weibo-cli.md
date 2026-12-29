@@ -1,6 +1,6 @@
 ---
 title: weibo-cli
-description: Official Weibo Open Platform CLI for publishing, engagement, search, hot trends, and analytics — 60+ API capabilities with OAuth login and a built-in readiness check.
+description: Official Weibo Open Platform CLI for publishing, engagement, search, trends, and analytics — 60+ APIs with OAuth.
 category: collab
 order: 5
 repo: https://open.weibo.com/cli/

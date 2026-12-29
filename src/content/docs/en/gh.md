@@ -27,6 +27,18 @@ repo: https://github.com/cli/cli
 | Arch Linux | `sudo pacman -S github-cli` |
 | Windows | `winget install --id GitHub.cli` |
 
+## Quick verification
+
+```bash
+gh --version
+gh auth status                       # GitHub CLI's own auth, via browser or GH_TOKEN
+gh api /user --jq '.login'           # confirm the token works
+
+GH_PAGER=cat gh pr list --limit 5    # avoid opening a pager in scripts
+```
+
+In CI, set `GH_TOKEN` (or `GITHUB_TOKEN`) instead of running an interactive auth flow. Use `-R owner/repo` to target a repository outside the current directory, and combine `--json` with `--jq` for machine-readable output.
+
 ## Common commands
 
 | Command | Description |

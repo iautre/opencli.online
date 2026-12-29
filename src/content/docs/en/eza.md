@@ -83,3 +83,5 @@ eza -lah --git -r --sort=modified | head -20
 - `lsd`: another modern ls replacement
 - `tree`: classic directory tree
 - [bat](https://opencli.online/docs/bat/): view file contents
+- [fd](https://opencli.online/docs/fd/): find files to pass to eza
+- [zoxide](https://opencli.online/docs/zoxide/): jump to a directory before listing it

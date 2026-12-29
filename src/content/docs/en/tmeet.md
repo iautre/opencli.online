@@ -1,6 +1,6 @@
 ---
 title: tmeet
-description: Official Tencent Meeting CLI (tmeet) for meetings, recordings, minutes, transcripts, reports, and contacts — OAuth2 device login, AES-encrypted credentials, JSON responses.
+description: Official Tencent Meeting CLI for meetings, recordings, minutes, transcripts, reports, and contacts — OAuth2 login.
 category: collab
 order: 7
 repo: https://github.com/TencentCloud/tencentmeeting-cli

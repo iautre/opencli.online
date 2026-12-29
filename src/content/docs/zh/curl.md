@@ -28,6 +28,18 @@ repo: https://github.com/curl/curl
 | Arch Linux | `sudo pacman -S curl` |
 | Windows | Windows 10+ 自带 `curl.exe`，也可 `winget install cURL.cURL` |
 
+## 快速验证
+
+```bash
+curl --version | head -2
+curl -sS -o /dev/null -w 'HTTP %{http_code}, %{time_total}s\n' https://example.com
+# HTTP 200, 0.589372s（耗时因网络而异）
+
+curl -sSI https://example.com | head -5               # 只取响应头（HEAD 请求）
+```
+
+`-sS` 隐藏进度条但保留错误输出；`-w` 便于在监控脚本中获取状态码与耗时。网络不稳时可加 `--retry 3 --retry-delay 1 --connect-timeout 5`。要查看错误响应正文，请用 `-i` 而不是 `-I`（HEAD 请求没有正文）。
+
 ## 常用命令速查
 
 | 命令 | 说明 |
