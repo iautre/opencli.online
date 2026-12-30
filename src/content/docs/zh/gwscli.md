@@ -119,3 +119,4 @@ gwscli commands gmail drive
 - [dws](https://opencli.online/zh/docs/dws/)：钉钉官方 Workspace CLI
 - [wecom-cli](https://opencli.online/zh/docs/wecom-cli/)：企业微信官方命令行工具
 - [tmeet](https://opencli.online/zh/docs/tmeet/)：腾讯会议官方 CLI
+- [m365](https://opencli.online/zh/docs/m365/)：微软 365（PnP）命令行工具

@@ -116,3 +116,4 @@ GH_TOKEN="$GITHUB_TOKEN" gh pr view 123 --json state,title
 - [git](https://opencli.online/docs/git/): local version control
 - [lazygit](https://opencli.online/docs/lazygit/): terminal Git UI
 - [jq](https://opencli.online/docs/jq/): post-process `gh ... --json` output
+- [jira-cli](https://opencli.online/docs/jira-cli/): terminal-first Jira CLI inspired by gh

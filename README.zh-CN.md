@@ -15,7 +15,7 @@
 
 ## 项目简介
 
-OpenCLI Online 收录 **32 个持续维护的真实开源命令行工具**，每个工具独立一页，内容包括：
+OpenCLI Online 收录 **36 个持续维护的真实开源命令行与自动化工具**，每个工具独立一页，内容包括：
 
 - 一句话定义：这个工具是什么、适合什么场景
 - 官方链接（仓库、官方文档、在线演练场等）
@@ -37,23 +37,24 @@ OpenCLI Online 收录 **32 个持续维护的真实开源命令行工具**，每
 | 网络与传输 | [curl](https://curl.se/)、[httpie](https://github.com/httpie/cli)、[rsync](https://rsync.samba.org/)、[cloudflared](https://github.com/cloudflare/cloudflared) |
 | 容器与云 | [docker](https://docs.docker.com/)、[kubectl](https://kubernetes.io/docs/reference/kubectl/)、[wrangler](https://github.com/cloudflare/workers-sdk) |
 | 运行时与包管理 | [pnpm](https://github.com/pnpm/pnpm)、[uv](https://github.com/astral-sh/uv)、[mise](https://github.com/jdx/mise)、[nvm](https://github.com/nvm-sh/nvm) |
-| 办公协作与 AI Agent | [opencli](https://opencli.info/)、[lark-cli](https://open.feishu.cn/)、[dws](https://open.dingtalk.com/)、[wecom-cli](https://open.work.weixin.qq.com/help2/pc/21676)、[weibo-cli](https://open.weibo.com/cli/)、[douyin-open-cli](https://developer.open-douyin.com/forum/synthesize/post/6b11b48ad8bbe09fad62690b)、[tmeet](https://github.com/TencentCloud/tencentmeeting-cli)、[gwscli](https://developers.google.com/workspace/guides/workspace-cli) |
+| 办公协作与 AI Agent | [opencli](https://opencli.info/)、[lark-cli](https://open.feishu.cn/)、[dws](https://open.dingtalk.com/)、[wecom-cli](https://open.work.weixin.qq.com/help2/pc/21676)、[weibo-cli](https://open.weibo.com/cli/)、[douyin-open-cli](https://developer.open-douyin.com/forum/synthesize/post/6b11b48ad8bbe09fad62690b)、[tmeet](https://github.com/TencentCloud/tencentmeeting-cli)、[gwscli](https://developers.google.com/workspace/guides/workspace-cli)、[jira-cli](https://github.com/ankitpokhrel/jira-cli)、[m365](https://github.com/pnp/cli-microsoft365) |
+| 浏览器自动化 | [agent-browser](https://github.com/vercel-labs/agent-browser)、[ego-lite](https://github.com/citrolabs/ego-lite) |
 
 ## 站点结构
 
 | 路由 | 说明 |
 | --- | --- |
-| `/` | 英文首页：按分类分组的 32 张工具卡片 + 常见问题 |
+| `/` | 英文首页：按分类分组的 36 张工具卡片 + 常见问题 |
 | `/zh/` | 中文首页 |
-| `/docs/<tool>/` | 英文工具文档（32 篇） |
-| `/zh/docs/<tool>/` | 中文工具文档（32 篇） |
+| `/docs/<tool>/` | 英文工具文档（36 篇） |
+| `/zh/docs/<tool>/` | 中文工具文档（36 篇） |
 | `/about/`、`/zh/about/` | 站点定位、收录范围、内容来源、免责声明 |
 | `/privacy/`、`/zh/privacy/` | 数据、Cookie、广告与统计说明 |
 | `/404.html` | 自定义 404 页（`noindex`） |
 | `/sitemap-index.xml` | 带 `hreflang` 与 `lastmod` 的 XML 站点地图 |
 | `/robots.txt` | 爬虫规则，显式放行搜索引擎与 AI 爬虫 |
 | `/llms.txt` | 面向 LLM / 答案引擎的紧凑 Markdown 索引 |
-| `/llms-full.txt` | 全部 64 篇工具文档全文，便于模型直接引用 |
+| `/llms-full.txt` | 全部 72 篇工具文档全文，便于模型直接引用 |
 | `/ads.txt` | Google AdSense 发布商验证文件 |
 | `/og-image.png` | 1200×630 社交分享图 |
 | `/logo.png` | 512×512 站点标志（JSON-LD Organization 使用） |
@@ -72,7 +73,7 @@ OpenCLI Online 收录 **32 个持续维护的真实开源命令行工具**，每
   - `WebSite`、`WebPage`（本地化，含 `publisher`、`about`、`dateModified`）
   - `BreadcrumbList`（文档页三级、About/Privacy 两级）
   - 文档页 `TechArticle`：`datePublished` / `dateModified`、`keywords`、`articleSection`、`image`，并通过 `about` 关联 `SoftwareApplication`（名称、官方仓库、类别、操作系统）
-  - 首页 `ItemList`（32 个工具）与 `FAQPage`（与可见 FAQ 一致）
+  - 首页 `ItemList`（36 个工具）与 `FAQPage`（与可见 FAQ 一致）
 - XML sitemap：首页优先级 `1.0`、文档 `0.85`、其他 `0.8`，带多语言 alternate
 - 统一带末尾斜杠的 URL、语义化 HTML、每页唯一 `<h1>`、可见面包屑、页脚全量工具链接、工具间上一篇/下一篇导航
 - 自定义 404 页
@@ -80,7 +81,7 @@ OpenCLI Online 收录 **32 个持续维护的真实开源命令行工具**，每
 **生成式引擎优化（GEO）**
 
 - [`/llms.txt`](https://opencli.online/llms.txt)：站点摘要、核心页面、每个工具的链接与一句话定义
-- [`/llms-full.txt`](https://opencli.online/llms-full.txt)：全部 64 篇文档的完整 Markdown，便于答案引擎直接提取命令与示例
+- [`/llms-full.txt`](https://opencli.online/llms-full.txt)：全部 72 篇文档的完整 Markdown，便于答案引擎直接提取命令与示例
 - `robots.txt` 显式允许主流 AI 爬虫（GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、Claude-SearchBot、Claude-User、PerplexityBot、Perplexity-User、Google-Extended、Applebot-Extended、CCBot、meta-externalagent），同时保留 Googlebot、Bingbot
 - 内容结构便于摘录：先给定义，命令与报错用表格，示例可复制，首页提供成对 FAQ
 - 文档页显示「内容更新于」日期，与结构化数据 `dateModified` 保持一致
@@ -138,8 +139,8 @@ SITE_URL=https://preview.example.com npm run build
     │   └── CopyCodeButtons.astro
     ├── content.config.ts      # 文档集合 schema
     ├── content/docs/
-    │   ├── zh/<tool>.md       # 32 篇中文文档
-    │   └── en/<tool>.md       # 32 篇英文文档
+    │   ├── zh/<tool>.md       # 36 篇中文文档
+    │   └── en/<tool>.md       # 36 篇英文文档
     ├── data/site.ts           # 站点名称、URL、仓库、最后更新日期
     ├── i18n/ui.ts             # 界面文案（zh-CN / en）、分类、FAQ
     ├── layouts/BaseLayout.astro # head 元数据、JSON-LD、页头、页脚
@@ -159,7 +160,7 @@ SITE_URL=https://preview.example.com npm run build
 ---
 title: jq                                   # 工具名
 description: 命令行 JSON 处理器……            # 一句话简介，用于卡片、meta description 与 llms.txt
-category: text                              # text | terminal | git | network | cloud | runtime | collab
+category: text                              # text | terminal | git | network | cloud | runtime | collab | browser
 order: 1                                    # 同分类内排序
 repo: https://github.com/jqlang/jq          # 官方仓库或文档地址
 ---

@@ -6,5 +6,5 @@ export const SITE_REPO = 'https://github.com/iautre/opencli.online';
 export const SITE_ISSUES = 'https://github.com/iautre/opencli.online/issues';
 
 /** 内容最近一次实质更新日期（修改文档内容后同步更新，用于 JSON-LD 与页面可见日期） */
-export const SITE_UPDATED = '2026-12-28';
-export const SITE_UPDATED_ISO = '2026-12-28T00:00:00+08:00';
+export const SITE_UPDATED = '2026-12-30';
+export const SITE_UPDATED_ISO = '2026-12-30T00:00:00+08:00';

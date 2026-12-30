@@ -90,3 +90,5 @@ npx skills add jackwener/opencli
 - [dws](https://opencli.online/docs/dws/): official DingTalk Workspace CLI
 - [wecom-cli](https://opencli.online/docs/wecom-cli/): official WeCom CLI
 - [douyin-open-cli](https://opencli.online/docs/douyin-open-cli/): official Douyin Open Platform CLI
+- [agent-browser](https://opencli.online/docs/agent-browser/): browser automation CLI for AI agents
+- [ego-lite](https://opencli.online/docs/ego-lite/): browsers for humans and AI agents to share

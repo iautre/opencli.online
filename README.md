@@ -13,7 +13,7 @@ A static, bilingual directory of real open-source command-line tools with quick 
 
 ## Overview
 
-OpenCLI Online covers **32 actively maintained open-source CLI tools**. Each tool has its own page — one page per tool, not a wall of copied manual text — with:
+OpenCLI Online covers **36 actively maintained open-source CLI and automation tools**. Each tool has its own page — one page per tool, not a wall of copied manual text — with:
 
 - A one-paragraph definition of what the tool does and when to use it
 - Official links (repository, docs, playground where applicable)
@@ -35,16 +35,17 @@ The site is fully static, pre-rendered at build time, and available in **English
 | Network & Transfer | [curl](https://curl.se/), [httpie](https://github.com/httpie/cli), [rsync](https://rsync.samba.org/), [cloudflared](https://github.com/cloudflare/cloudflared) |
 | Containers & Cloud | [docker](https://docs.docker.com/), [kubectl](https://kubernetes.io/docs/reference/kubectl/), [wrangler](https://github.com/cloudflare/workers-sdk) |
 | Runtimes & Package Managers | [pnpm](https://github.com/pnpm/pnpm), [uv](https://github.com/astral-sh/uv), [mise](https://github.com/jdx/mise), [nvm](https://github.com/nvm-sh/nvm) |
-| Workplace & AI Agents | [opencli](https://opencli.info/), [lark-cli](https://open.feishu.cn/), [dws](https://open.dingtalk.com/), [wecom-cli](https://open.work.weixin.qq.com/help2/pc/21676), [weibo-cli](https://open.weibo.com/cli/), [douyin-open-cli](https://developer.open-douyin.com/forum/synthesize/post/6b11b48ad8bbe09fad62690b), [tmeet](https://github.com/TencentCloud/tencentmeeting-cli), [gwscli](https://developers.google.com/workspace/guides/workspace-cli) |
+| Workplace & AI Agents | [opencli](https://opencli.info/), [lark-cli](https://open.feishu.cn/), [dws](https://open.dingtalk.com/), [wecom-cli](https://open.work.weixin.qq.com/help2/pc/21676), [weibo-cli](https://open.weibo.com/cli/), [douyin-open-cli](https://developer.open-douyin.com/forum/synthesize/post/6b11b48ad8bbe09fad62690b), [tmeet](https://github.com/TencentCloud/tencentmeeting-cli), [gwscli](https://developers.google.com/workspace/guides/workspace-cli), [jira-cli](https://github.com/ankitpokhrel/jira-cli), [m365](https://github.com/pnp/cli-microsoft365) |
+| Browser Automation | [agent-browser](https://github.com/vercel-labs/agent-browser), [ego-lite](https://github.com/citrolabs/ego-lite) |
 
 ## Site structure
 
 | Route | Description |
 | --- | --- |
-| `/` | English home — 32 tool cards grouped by category, FAQ |
+| `/` | English home — 36 tool cards grouped by category, FAQ |
 | `/zh/` | Chinese home |
-| `/docs/<tool>/` | English tool reference (32 pages) |
-| `/zh/docs/<tool>/` | Chinese tool reference (32 pages) |
+| `/docs/<tool>/` | English tool reference (36 pages) |
+| `/zh/docs/<tool>/` | Chinese tool reference (36 pages) |
 | `/about/`, `/zh/about/` | What the site is, scope, sources, disclaimer |
 | `/privacy/`, `/zh/privacy/` | Data, cookies, ads, and analytics disclosure |
 | `/404.html` | Custom not-found page (`noindex`) |
@@ -52,7 +53,7 @@ The site is fully static, pre-rendered at build time, and available in **English
 | `/_redirects` | 301 redirects from legacy `/en/*` and pre-rebrand `/docs/*` URLs (feishu, dingtalk, wecom, wework, enterprise, slack) to their current pages |
 | `/robots.txt` | Crawl rules, explicitly allowing search and AI crawlers |
 | `/llms.txt` | Compact Markdown index for LLMs and answer engines |
-| `/llms-full.txt` | Full text of all 64 tool pages for LLM ingestion |
+| `/llms-full.txt` | Full text of all 72 tool pages for LLM ingestion |
 | `/ads.txt` | Google AdSense publisher verification |
 | `/og-image.png` | 1200×630 social share image |
 | `/logo.png` | 512×512 organization logo (used in JSON-LD) |
@@ -71,16 +72,16 @@ Everything below is generated at build time — no runtime dependencies.
   - `WebSite` and `WebPage` (localized, with `publisher`, `about`, `dateModified`)
   - `BreadcrumbList` (3 levels on tool pages, 2 levels on About / Privacy)
   - `TechArticle` on tool pages, with `datePublished` / `dateModified`, `keywords`, `articleSection`, `image`, and `about` → `SoftwareApplication` (name, official repo, category, OS)
-  - `ItemList` of all 32 tools on each home page
+  - `ItemList` of all 36 tools on each home page
   - `FAQPage` matching the visible FAQ on each home page
 - XML sitemap with per-URL priority (`1.0` home, `0.85` docs, `0.8` others) and i18n alternates
-- Clean trailing-slash URLs, semantic HTML, exactly one `<h1>` per page, visible breadcrumbs, footer directory linking all 32 docs, and previous / next links between tools
+- Clean trailing-slash URLs, semantic HTML, exactly one `<h1>` per page, visible breadcrumbs, footer directory linking all 36 docs, and previous / next links between tools
 - Custom 404 page served for missing paths
 
 **Generative Engine Optimization (GEO)**
 
 - [`/llms.txt`](https://opencli.online/llms.txt) — a concise Markdown map of the site designed for LLM crawlers: site summary, core pages, and every tool with its URL and one-line definition
-- [`/llms-full.txt`](https://opencli.online/llms-full.txt) — the complete Markdown body of all 64 tool references, so answer engines can quote commands without rendering pages
+- [`/llms-full.txt`](https://opencli.online/llms-full.txt) — the complete Markdown body of all 72 tool references, so answer engines can quote commands without rendering pages
 - `robots.txt` explicitly allows major AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, CCBot, meta-externalagent) alongside Googlebot and Bingbot
 - Answer-friendly content structure: definition first, tables for commands and errors, copyable examples, explicit FAQ blocks
 - Visible "Content updated" date on every tool page, mirroring the structured-data `dateModified`
@@ -138,8 +139,8 @@ SITE_URL=https://preview.example.com npm run build
     │   └── CopyCodeButtons.astro
     ├── content.config.ts      # Docs collection schema
     ├── content/docs/
-    │   ├── zh/<tool>.md       # 32 Chinese tool pages
-    │   └── en/<tool>.md       # 32 English tool pages
+    │   ├── zh/<tool>.md       # 36 Chinese tool pages
+    │   └── en/<tool>.md       # 36 English tool pages
     ├── data/site.ts           # Site name, URL, repo, last-updated date
     ├── i18n/ui.ts             # UI copy (zh-CN / en), categories, FAQ entries
     ├── layouts/BaseLayout.astro # Head meta, JSON-LD, header, footer
@@ -159,7 +160,7 @@ Each tool page is a Markdown file with this frontmatter:
 ---
 title: jq                                   # tool name
 description: 命令行 JSON 处理器……            # one-sentence summary (used in cards, meta description, llms.txt)
-category: text                              # text | terminal | git | network | cloud | runtime | collab
+category: text                              # text | terminal | git | network | cloud | runtime | collab | browser
 order: 1                                    # ordering within the category
 repo: https://github.com/jqlang/jq          # official repo or docs URL
 ---

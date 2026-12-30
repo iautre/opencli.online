@@ -117,3 +117,4 @@ GH_TOKEN="$GITHUB_TOKEN" gh pr view 123 --json state,title
 - [git](https://opencli.online/zh/docs/git/)：本地版本控制
 - [lazygit](https://opencli.online/zh/docs/lazygit/)：终端 Git 图形界面
 - [jq](https://opencli.online/zh/docs/jq/)：配合 `gh ... --json` 做复杂输出处理
+- [jira-cli](https://opencli.online/zh/docs/jira-cli/)：受 gh 启发的 Jira 终端命令行工具

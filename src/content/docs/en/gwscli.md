@@ -119,3 +119,4 @@ gwscli commands gmail drive
 - [dws](https://opencli.online/docs/dws/): official DingTalk Workspace CLI
 - [wecom-cli](https://opencli.online/docs/wecom-cli/): official WeCom CLI
 - [tmeet](https://opencli.online/docs/tmeet/): official Tencent Meeting CLI
+- [m365](https://opencli.online/docs/m365/): CLI for Microsoft 365 (PnP)

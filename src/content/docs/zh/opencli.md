@@ -90,3 +90,5 @@ npx skills add jackwener/opencli
 - [dws](https://opencli.online/zh/docs/dws/)：钉钉官方 Workspace CLI
 - [wecom-cli](https://opencli.online/zh/docs/wecom-cli/)：企业微信官方 CLI
 - [douyin-open-cli](https://opencli.online/zh/docs/douyin-open-cli/)：抖音开放平台官方 CLI
+- [agent-browser](https://opencli.online/zh/docs/agent-browser/)：面向 AI Agent 的浏览器自动化 CLI
+- [ego-lite](https://opencli.online/zh/docs/ego-lite/)：人与 AI Agent 共用的浏览器
